@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blueskyasteroid-cmd.github.io/rose-tea-party/sitemap.xml
