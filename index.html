@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ローズのお茶会｜令嬢の独り言と今日のおすすめ紅茶</title>
-<meta name="description" content="艶やかな薔薇の香りが漂うお茶会。令嬢の独り言400のセリフと、60種類の紅茶・お茶を日替わりで歴史と美味しい飲み方とともに紹介します。">
+<meta name="description" content="ローズのお茶会は、令嬢の独り言400のセリフとセリフ図鑑、60種類の紅茶・お茶を日替わりで歴史と美味しい飲み方とともに紹介するサイトです。薔薇の降る庭でローズと散歩しながら心が晴れる会話もできます。">
+<meta name="keywords" content="ローズのお茶会,令嬢の独り言,セリフ図鑑,紅茶,今日のおすすめ紅茶,紅茶の歴史,美味しい紅茶の淹れ方,薔薇,今日の薔薇,花言葉,ローズと散歩">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://blueskyasteroid-cmd.github.io/rose-tea-party/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ローズのお茶会">
@@ -12,6 +14,18 @@
 <meta property="og:url" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/">
 <meta property="og:image" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"ローズのお茶会","url":"https://blueskyasteroid-cmd.github.io/rose-tea-party/","description":"令嬢の独り言400のセリフと、60種類の紅茶・お茶の日替わり紹介、薔薇の降る庭での会話を楽しめるサイト。","inLanguage":"ja"},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"ローズのお茶会とはどんなサイトですか？","acceptedAnswer":{"@type":"Answer","text":"令嬢の独り言のセリフ、今日のおすすめ紅茶、薔薇の降る庭でのローズとの会話を楽しめる、薔薇と紅茶のお茶会サイトです。"}},
+  {"@type":"Question","name":"令嬢の独り言のセリフは全部で何種類ありますか？","acceptedAnswer":{"@type":"Answer","text":"高飛車で自信に満ちた元気が出るセリフが全400種類あります。セリフ図鑑で検索したり、聞いたセリフやお気に入りを記録したりできます。"}},
+  {"@type":"Question","name":"今日のおすすめ紅茶はどう決まりますか？","acceptedAnswer":{"@type":"Answer","text":"紅茶・緑茶・烏龍茶・ハーブティーなど全60種類のお茶から、日付に合わせて毎日1種類が選ばれます。歴史、味わい、淹れ方、美味しい飲み方を紹介しています。"}},
+  {"@type":"Question","name":"セリフをXで共有できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「セリフをXで共有」ボタンを押すと、表示中のセリフとサイトのリンク入りの投稿画面が開きます。"}},
+  {"@type":"Question","name":"薔薇の降る庭では何ができますか？","acceptedAnswer":{"@type":"Answer","text":"選択肢を選んでローズと会話する「ローズと散歩」と、全30種類から日替わりで紹介する「今日の薔薇」を楽しめます。"}}
+ ]}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
@@ -136,6 +150,9 @@ button.ghost{background:transparent;color:var(--rose-deep);border:1px solid rgba
 .serif-item .heard-mark{color:#fff;background:var(--rose);border-radius:99px;font-size:11px;padding:0 9px;margin-left:6px;letter-spacing:.14em}
 .serif-item .fav{position:absolute;top:8px;right:10px;border:none;background:none;cursor:pointer;font-size:17px;color:#d8a7b8;padding:2px}
 .serif-item .fav.on{color:var(--rose)}
+.faq details{border-bottom:1px solid rgba(185,138,62,.35);padding:12px 4px}
+.faq summary{cursor:pointer;color:var(--rose-deep);letter-spacing:.06em;font-size:16px}
+.faq p{margin-top:8px;font-size:15px}
 footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;margin-top:20px}
 @media(max-width:560px){.card{padding:28px 18px}.brew-grid{grid-template-columns:repeat(3,1fr);gap:8px}.brew .v{font-size:16px}}
 </style>
@@ -232,6 +249,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;
   <div class="chips" id="kindChips"></div>
   <div class="tea-list" id="teaList"></div>
   <p class="hint" id="libCount"></p>
+ </div>
+</section>
+
+<section id="faqSec">
+ <div class="sec-head"><div class="en">Questions</div><h2>よくある問い</h2></div>
+ <div class="card faq">
+  <details><summary>ローズのお茶会とはどんなサイトですか？</summary><p>令嬢の独り言のセリフ、今日のおすすめ紅茶、薔薇の降る庭でのローズとの会話を楽しめる、薔薇と紅茶のお茶会サイトです。</p></details>
+  <details><summary>令嬢の独り言のセリフは全部で何種類ありますか？</summary><p>高飛車で自信に満ちた元気が出るセリフが全400種類あります。セリフ図鑑で検索したり、聞いたセリフやお気に入りを記録したりできます。</p></details>
+  <details><summary>今日のおすすめ紅茶はどう決まりますか？</summary><p>紅茶・緑茶・烏龍茶・ハーブティーなど全60種類のお茶から、日付に合わせて毎日1種類が選ばれます。歴史、味わい、淹れ方、美味しい飲み方を紹介しています。</p></details>
+  <details><summary>セリフをXで共有できますか？</summary><p>はい。「セリフをXで共有」ボタンを押すと、表示中のセリフとサイトのリンク入りの投稿画面が開きます。</p></details>
+  <details><summary>薔薇の降る庭では何ができますか？</summary><p>選択肢を選んでローズと会話する「ローズと散歩」と、全30種類から日替わりで紹介する「今日の薔薇」を楽しめます。</p></details>
  </div>
 </section>
 
