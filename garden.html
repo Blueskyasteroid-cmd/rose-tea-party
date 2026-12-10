@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薔薇の降る庭｜ローズのお茶会</title>
+<meta name="description" content="沢山のバラが咲き誇る庭で、ローズと選択肢で会話できる散歩ページ。今日の薔薇を日替わりで紹介します。">
+<link rel="canonical" href="https://blueskyasteroid-cmd.github.io/rose-tea-party/garden.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="薔薇の降る庭｜ローズのお茶会">
+<meta property="og:description" content="ローズと散歩しながら、心が晴れる会話を。今日の薔薇も日替わり紹介。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/garden.html">
+<meta property="og:image" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Akabara Cinderella";src:url("font.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+:root{--rose:#8e2447;--rose-deep:#5c1530;--cream:#fff9f2;--gold:#b98a3e;--ink:#43303a;--muted:#8a6d78;--card:rgba(255,248,250,.94)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Akabara Cinderella","Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--ink);line-height:1.9;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(1100px 620px at 12% -5%,#ffb9d2 0%,transparent 62%),
+ radial-gradient(950px 580px at 92% 8%,#ffc9de 0%,transparent 58%),
+ radial-gradient(900px 760px at 50% 108%,#ffabc9 0%,transparent 62%),
+ linear-gradient(180deg,#fff0f6 0%,#ffd9e8 42%,#ffc4da 100%)}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-4vh;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#f4a9bf,#d96b8f);opacity:.6;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-4vh) rotate(0deg)}100%{transform:translateY(108vh) rotate(340deg)}}
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:26px 20px 80px}
+nav.corner-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+ background:rgba(255,226,238,.88);border:1px solid rgba(217,107,143,.5);border-radius:999px;
+ padding:8px 10px;margin-bottom:38px;box-shadow:0 10px 28px rgba(142,36,71,.22)}
+nav.corner-nav a{text-decoration:none;color:#fff5f7;background:linear-gradient(180deg,#c94f7c,#9c2b55);
+ border:1px solid rgba(255,213,224,.85);border-radius:999px;padding:8px 18px;font-size:14px;letter-spacing:.1em;white-space:nowrap;
+ box-shadow:0 5px 14px rgba(156,43,85,.32);transition:transform .15s}
+nav.corner-nav a:hover{transform:translateY(-1px)}
+nav.corner-nav a.here{background:linear-gradient(180deg,#7c1d40,#5c1530)}
+#musicBtn{border:1px solid rgba(185,138,62,.55);background:rgba(255,240,246,.95);color:var(--rose-deep);
+ border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+header{text-align:center;margin-bottom:30px}
+header .en{font-style:italic;letter-spacing:.34em;color:var(--gold);font-size:15px;text-transform:uppercase}
+header h1{font-size:clamp(36px,8vw,58px);letter-spacing:.16em;color:var(--rose-deep);font-weight:800;margin:10px 0 6px}
+header .sub{color:var(--muted);letter-spacing:.18em;font-size:14px}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;max-width:420px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+/* rose garden field */
+#gardenField{position:relative;height:340px;border-radius:22px;overflow:hidden;margin-bottom:48px;
+ border:1px solid rgba(185,138,62,.45);box-shadow:0 18px 44px rgba(92,21,48,.2);
+ background:linear-gradient(180deg,#ffe3ef 0%,#ffd0e2 34%,#b7d9a8 62%,#7fb069 100%)}
+#gardenField .sun{position:absolute;top:26px;right:44px;width:74px;height:74px;border-radius:50%;
+ background:radial-gradient(circle,#fff7d6 0%,#ffe9a8 55%,rgba(255,233,168,0) 72%)}
+.bloom{position:absolute;border-radius:50%;transform-origin:50% 100%;animation:sway ease-in-out infinite alternate;
+ box-shadow:0 3px 8px rgba(92,21,48,.28)}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.leaf{position:absolute;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#8fce7a,#4e7d3a);opacity:.9}
+section{margin-bottom:56px;scroll-margin-top:24px}
+.sec-head{text-align:center;margin-bottom:24px}
+.sec-head .en{font-style:italic;letter-spacing:.3em;color:var(--gold);font-size:13px;text-transform:uppercase}
+.sec-head h2{font-size:clamp(26px,5vw,34px);letter-spacing:.2em;color:var(--rose-deep)}
+.card{background:var(--card);border:1px solid rgba(185,138,62,.4);border-radius:20px;padding:34px 30px;
+ box-shadow:0 18px 44px rgba(92,21,48,.13);position:relative}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(185,138,62,.28);border-radius:14px;pointer-events:none}
+.game-window{position:relative;background:linear-gradient(180deg,rgba(64,24,42,.94),rgba(43,16,29,.96));
+ border:2px solid rgba(232,180,196,.65);border-radius:14px;padding:34px 26px 26px;min-height:168px;cursor:pointer;
+ box-shadow:inset 0 0 0 4px rgba(255,245,247,.06),0 14px 34px rgba(43,16,29,.35)}
+.name-plate{position:absolute;top:-16px;left:20px;background:linear-gradient(180deg,#a62e57,#7c1d40);color:#fff5f7;
+ border:1px solid rgba(255,213,224,.8);border-radius:8px;padding:2px 20px;letter-spacing:.34em;font-size:15px;font-weight:700}
+#talkText{color:#fff7f9;font-size:clamp(18px,4.4vw,23px);line-height:1.95;letter-spacing:.05em;min-height:3.9em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+#talkText .cursor{display:inline-block;width:.55em;height:1.05em;vertical-align:-.16em;background:#f4c6d4;margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.choice{font-family:inherit;cursor:pointer;text-align:left;font-size:16px;letter-spacing:.08em;color:var(--rose-deep);
+ background:linear-gradient(180deg,#fff5f8,#ffe0ec);border:1px solid rgba(201,79,124,.55);border-radius:999px;
+ padding:12px 24px;transition:transform .15s,background .15s;opacity:0;transform:translateY(8px);animation:choiceIn .45s ease forwards}
+.choice:hover{transform:translateY(-1px);background:linear-gradient(180deg,#fff,#ffd3e4)}
+.choice::before{content:"❦ ";color:var(--rose)}
+@keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.heart-label{color:var(--rose-deep);letter-spacing:.14em;font-size:14px;white-space:nowrap}
+.heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:#f0d9df;overflow:hidden}
+#heartFill{height:100%;width:8%;background:linear-gradient(90deg,#f4a9bf,#c94f7c,#8e2447);border-radius:99px;transition:width .8s ease}
+#heartPct{color:var(--rose);font-size:14px;letter-spacing:.1em;white-space:nowrap}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;letter-spacing:.08em}
+.rose-date{text-align:center;color:var(--gold);letter-spacing:.3em;font-size:13px;margin-bottom:8px}
+.rose-name{text-align:center;font-size:clamp(28px,6vw,40px);color:var(--rose-deep);letter-spacing:.1em;font-weight:800}
+.rose-tags{text-align:center;margin:10px 0 22px}
+.tag{display:inline-block;border:1px solid rgba(185,138,62,.6);color:var(--rose);border-radius:999px;padding:1px 14px;font-size:13px;letter-spacing:.14em;margin:2px 3px;background:rgba(255,249,242,.8)}
+.rose-sec{margin-top:20px}
+.rose-sec h3{font-size:16px;letter-spacing:.26em;color:var(--rose);border-bottom:1px solid rgba(185,138,62,.4);padding-bottom:4px;margin-bottom:8px}
+.rose-sec p{font-size:16px}
+.lang{text-align:center;font-size:19px;color:var(--rose-deep);letter-spacing:.12em}
+.tomorrow{text-align:center;color:var(--muted);margin-top:22px;font-size:14px;letter-spacing:.1em}
+.tomorrow b{color:var(--rose)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+button.act{font-family:inherit;cursor:pointer;border-radius:999px;letter-spacing:.14em;font-size:15px;padding:11px 26px;transition:transform .15s}
+button.act:hover{transform:translateY(-1px)}
+button.primary{background:linear-gradient(180deg,#a62e57,#7c1d40);color:#fff5f7;border:1px solid rgba(255,213,224,.7);box-shadow:0 8px 20px rgba(124,29,64,.35)}
+button.ghost{background:transparent;color:var(--rose-deep);border:1px solid rgba(185,138,62,.65)}
+#roseSearch{width:100%;font-family:inherit;font-size:15px;padding:11px 18px;border-radius:999px;border:1px solid rgba(185,138,62,.55);background:rgba(255,252,248,.95);color:var(--ink);margin-bottom:16px}
+.rose-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.rose-item{font-family:inherit;text-align:left;cursor:pointer;background:rgba(255,252,248,.92);border:1px solid rgba(185,138,62,.35);
+ border-radius:12px;padding:12px 14px;color:var(--ink);transition:transform .15s,border-color .15s}
+.rose-item:hover{transform:translateY(-2px);border-color:var(--rose)}
+.rose-item .n{font-size:15px;font-weight:700;color:var(--rose-deep)}
+.rose-item .k{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.rose-item .today{color:#fff;background:var(--rose);border-radius:99px;font-size:11px;padding:0 9px;margin-left:6px;letter-spacing:.14em}
+footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em}
+footer a{color:var(--rose)}
+@media(max-width:560px){.card{padding:28px 18px}#gardenField{height:260px}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<div class="wrap">
+<nav class="corner-nav" aria-label="コーナーへの移動">
+ <a href="index.html#serifSec">令嬢の独り言</a>
+ <a href="index.html#zukanSec">セリフ図鑑</a>
+ <a href="index.html#teaSec">今日のおすすめ紅茶</a>
+ <a href="index.html#libSec">お茶の図書室</a>
+ <a href="garden.html" class="here">ローズと散歩</a>
+ <button id="musicBtn" type="button">♪ 音楽：入</button>
+</nav>
+<header>
+ <div class="en">Rose Garden</div>
+ <h1>薔薇の降る庭</h1>
+ <p class="sub">沢山のバラが咲き誇る庭で、ローズとお散歩を</p>
+ <div class="orn">❦</div>
+</header>
+<div id="gardenField" aria-hidden="true"><div class="sun"></div></div>
+
+<section id="talkSec">
+ <div class="sec-head"><div class="en">Walk with Rose</div><h2>ローズと散歩</h2></div>
+ <div class="card">
+  <div class="game-window" id="talkWindow" title="クリックで全文表示">
+   <div class="name-plate">ローズ</div>
+   <p id="talkText"></p>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="heart-row">
+   <span class="heart-label">心の晴れ具合</span>
+   <div class="heart-bar"><div id="heartFill"></div></div>
+   <span id="heartPct"></span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、ローズとの会話が進みますわ。</p>
+ </div>
+</section>
+
+<section id="roseSec">
+ <div class="sec-head"><div class="en">Rose of the Day</div><h2>今日の薔薇</h2></div>
+ <div class="card">
+  <p class="rose-date" id="roseDate"></p>
+  <h3 class="rose-name" id="roseName"></h3>
+  <div class="rose-tags" id="roseTags"></div>
+  <div class="rose-sec"><h3>歴史</h3><p id="roseHistory"></p></div>
+  <div class="rose-sec"><h3>特徴</h3><p id="roseFeature"></p></div>
+  <div class="rose-sec"><h3>花言葉</h3><p class="lang" id="roseLang"></p></div>
+  <div class="rose-sec"><h3>楽しみ方・育て方</h3><p id="roseEnjoy"></p></div>
+  <div class="btn-row">
+   <button class="act ghost" id="roseShareBtn" type="button">今日の薔薇をXで共有</button>
+  </div>
+  <p class="tomorrow" id="tomorrowRose"></p>
+ </div>
+</section>
+
+<section id="roseLibSec">
+ <div class="sec-head"><div class="en">Rose Library</div><h2>薔薇の図書室</h2></div>
+ <div class="card">
+  <p class="hint" style="margin:0 0 16px">全30種の薔薇を日替わりでご紹介。気になる薔薇は、ここからいつでも開けますわ。</p>
+  <input id="roseSearch" type="search" placeholder="薔薇の名前・系統・作出地で探す">
+  <div class="rose-list" id="roseList"></div>
+  <p class="hint" id="roseLibCount"></p>
+ </div>
+</section>
+
+<footer>❦ <a href="index.html">ローズのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
+</div>
+<script>
+const ROSES = [{"name": "ピエール・ドゥ・ロンサール", "kind": "つるバラ（クライミング）", "origin": "フランス・メイアン社（1985年）", "history": "ルネサンス期フランスの詩人ロンサールの名を冠した薔薇。世界バラ会議で「殿堂入り」を果たし、日本でも最も愛されるつるバラのひとつになりました。", "feature": "白に淡いピンクの覆輪が入る大輪のカップ咲き。花もちが良く、アーチやフェンスを覆う姿は圧巻です。", "language": "しとやか、上品、感銘", "enjoy": "アーチやオベリスクに誘引して。春の一季咲きが中心なので、開花期の景色をじっくり楽しみましょう。"}, {"name": "アイスバーグ", "kind": "フロリバンダ", "origin": "ドイツ・コルデス社（1958年）", "history": "「氷山」の名を持つ白バラの名花。世界中で植えられ、殿堂入りの薔薇です。日本名は「白雪姫」とも呼ばれます。", "feature": "純白の中輪房咲きで、次々と花を咲かせる四季咲き。丈夫で育てやすく、初心者にもおすすめです。", "language": "清純、尊敬、私はあなたにふさわしい", "enjoy": "花がらをこまめに摘むと秋まで咲き続けます。白い花束にして飾るのも素敵です。"}, {"name": "クイーン・エリザベス", "kind": "グランディフローラ", "origin": "アメリカ（1954年）", "history": "英国エリザベス女王の戴冠を記念して名付けられた薔薇。殿堂入りの名花で、グランディフローラという系統を生んだ品種です。", "feature": "淡いピンクの大輪で、すらりと高く伸びる樹形。凛とした佇まいが女王の名にふさわしい姿です。", "language": "しとやか、気品、温かい心", "enjoy": "日当たりの良い場所で。切り花にすると一輪で絵になります。"}, {"name": "ピース", "kind": "ハイブリッドティー", "origin": "フランス・メイアン社（1945年）", "history": "第二次世界大戦の終結と平和への願いを込めて「ピース」と名付けられた、20世紀最大の名花。殿堂入りの薔薇です。", "feature": "クリーム色にピンクの縁取りが入る巨大輪。甘い香りと堂々たる花姿が魅力です。", "language": "平和、愛、幸福", "enjoy": "大輪を楽しむため、蕾を間引いて一輪に力を集めるのもおすすめです。"}, {"name": "パパ・メイアン", "kind": "ハイブリッドティー", "origin": "フランス・メイアン社（1963年）", "history": "育種家メイアン家の父に捧げられた黒赤の名花。「世界一香る薔薇」とも称され、殿堂入りしています。", "feature": "ベルベットのような黒みを帯びた深紅の大輪。ダマスク系の濃厚な香りが漂います。", "language": "情熱、愛情、あなたを愛しています", "enjoy": "香りを楽しむなら朝の開きかけを。切り花にして枕元に置くと芳香に包まれます。"}, {"name": "プリンセス・ドゥ・モナコ", "kind": "ハイブリッドティー", "origin": "フランス・メイアン社（1981年）", "history": "モナコ公妃グレース・ケリーに捧げられた薔薇。気品ある色合いで世界中の庭園を彩ってきました。", "feature": "白にピンクの覆輪が入る大輪で、開くにつれて色が深まります。優雅そのものの花姿です。", "language": "気品、しとやか、愛の誓い", "enjoy": "花色の変化を日ごとに眺める楽しみがあります。"}, {"name": "イングリッド・バーグマン", "kind": "ハイブリッドティー", "origin": "デンマーク・ポールセン社（1984年）", "history": "映画女優イングリッド・バーグマンの名を冠した真紅の名花。殿堂入りの薔薇です。", "feature": "鮮やかな真紅の大輪で、花形が崩れにくく、雨にも強い丈夫な品種です。", "language": "情熱、愛情、美", "enjoy": "切り花としても長もちします。記念日の花束にどうぞ。"}, {"name": "ジュリア", "kind": "フロリバンダ", "origin": "イギリス（1976年）", "history": "ミルクティーのような色合いで「茶系バラ」の先駆けとなった品種。アンティークな雰囲気が人気です。", "feature": "ベージュがかった茶色の中輪で、波打つ花びらが優雅。シックな庭に似合います。", "language": "温かい心、穏やか、思いやり", "enjoy": "ドライフラワーにしても色が美しく残ります。"}, {"name": "ブルームーン", "kind": "ハイブリッドティー", "origin": "ドイツ・タンタウ社（1964年）", "history": "「青い月」の名を持つ、藤色（ラベンダー色）の代表品種。青バラへの憧れを象徴する存在です。", "feature": "淡い藤色の大輪で、強い芳香があります。夕暮れの庭で特に美しく見えます。", "language": "夢かなう、奇跡、神の祝福", "enjoy": "香りが強いので、玄関先や窓辺に植えると風が運んでくれます。"}, {"name": "ゴールデン・セレブレーション", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（1992年）", "history": "デビッド・オースチン社の50周年を祝って作出された黄色の名花。イングリッシュローズの代表格です。", "feature": "濃い黄金色の大輪カップ咲きで、紅茶のような甘い香り。豊かに茂ります。", "language": "友情、平和、献身", "enjoy": "つる仕立てにもできます。花びらをお茶に浮かべる贅沢も。"}, {"name": "グラハム・トーマス", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（1983年）", "history": "バラ研究家グラハム・トーマスの名を冠した黄色の殿堂入り品種。イングリッシュローズを世界に広めました。", "feature": "澄んだ黄色の中輪で、ティー系の爽やかな香り。よく伸びてアーチにも向きます。", "language": "友情、平和、幸福", "enjoy": "春から秋まで繰り返し咲きます。青い花と合わせると引き立ちます。"}, {"name": "ヘリテージ", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（1984年）", "history": "「受け継がれるもの」という名の通り、オールドローズの美しさを受け継いだ品種です。", "feature": "淡いピンクのカップ咲きで、レモンのような爽やかな香り。繊細で優しい花姿です。", "language": "感謝、温かい心、上品", "enjoy": "香りを楽しむなら開きかけの朝に。花びらが繊細なので雨の日は軒下へ。"}, {"name": "メアリー・ローズ", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（1983年）", "history": "ヘンリー8世の旗艦「メアリー・ローズ号」にちなむ名。イングリッシュローズの初期の代表品種です。", "feature": "濃いピンクの中輪で、花びらがぎっしり詰まったロゼット咲き。丈夫でよく咲きます。", "language": "感謝、幸福、愛情", "enjoy": "丈夫なので庭の中心に。花がら摘みで長く楽しめます。"}, {"name": "アブラハム・ダービー", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（1985年）", "history": "産業革命の父アブラハム・ダービーの名を冠した、アプリコット色の名花です。", "feature": "アプリコットピンクの大輪で、フルーツのような強い香り。存在感のある花です。", "language": "温かい心、感謝、幸福", "enjoy": "大株になるので広めの場所で。香りの良さは随一です。"}, {"name": "パット・オースチン", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（1995年）", "history": "育種家デビッド・オースチンの亡き妻パットの名を冠した、愛情のこもった品種です。", "feature": "鮮やかなオレンジ色のカップ咲きで、裏側が淡い黄色。夕日のような色合いです。", "language": "絆、愛情、温かい心", "enjoy": "夕方の光の中で見ると色が際立ちます。"}, {"name": "クイーン・オブ・スウェーデン", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（2004年）", "history": "スウェーデンとイギリスの友好条約350周年を記念して名付けられた薔薇です。", "feature": "淡いピンクの浅いカップ咲きで、ミルラの香り。すらりとした樹形が上品です。", "language": "気品、感謝、温かい心", "enjoy": "直立するので狭い庭にも。切り花にも向きます。"}, {"name": "レディ・エマ・ハミルトン", "kind": "イングリッシュローズ", "origin": "イギリス・デビッド・オースチン（2005年）", "history": "ネルソン提督の恋人エマ・ハミルトンの名を冠した、情熱的な色合いの品種です。", "feature": "オレンジがかった濃い黄色の花と、銅色の若葉のコントラストが美しい薔薇です。", "language": "情熱、絆、温かい心", "enjoy": "若葉の色も楽しめるので、葉の変化にも注目を。"}, {"name": "ミスター・リンカーン", "kind": "ハイブリッドティー", "origin": "アメリカ（1964年）", "history": "第16代アメリカ大統領リンカーンの名を冠した黒赤の名花。殿堂入りの薔薇です。", "feature": "黒みのある深紅の大輪で、ダマスク系の強い香り。高く伸びる樹形です。", "language": "情熱、愛情、尊敬", "enjoy": "香りと色の両方を楽しめる一輪。切り花の主役に。"}, {"name": "ロサ・ガリカ・オフィキナリス", "kind": "ガリカ（オールドローズ）", "origin": "ヨーロッパ（古代〜中世）", "history": "古代ローマ時代から薬用に使われた「薬剤師のバラ」。中世の修道院で大切に育てられてきました。", "feature": "濃いピンクの半八重咲きで、金色のしべが目立ちます。春に一度だけ咲く一季咲きです。", "language": "愛、美、情熱", "enjoy": "花びらを乾燥させてポプリやお茶に。歴史を感じる一株です。"}, {"name": "ダマスクローズ（イスパハン）", "kind": "ダマスク（オールドローズ）", "origin": "中東〜ヨーロッパ（古くから）", "history": "香水の原料として何世紀も愛されてきた芳香の薔薇。十字軍の時代にヨーロッパへ伝わったとされます。", "feature": "淡いピンクの八重咲きで、濃厚なダマスク香。ローズウォーターの原料にもなります。", "language": "愛、美、幸福", "enjoy": "花びらを浮かべたお茶や、ローズウォーター作りに挑戦してみては。"}, {"name": "センティフォリア", "kind": "センティフォリア（オールドローズ）", "origin": "オランダ（17世紀）", "history": "「百枚の花びら」の名を持つ、17世紀オランダ絵画に描かれた薔薇。画家たちのモデルでした。", "feature": "淡いピンクの花びらが何重にも重なる、丸みのある花姿。甘い香りがします。", "language": "愛、美、幸福", "enjoy": "絵画のような花姿を写真に収めて。花びらが重いので支柱を。"}, {"name": "アルバ・セミプレナ", "kind": "アルバ（オールドローズ）", "origin": "ヨーロッパ（古くから）", "history": "白バラの象徴として、イングランドのヨーク家の紋章にもなった系統の薔薇です。", "feature": "白い半八重咲きで金色のしべが美しく、灰緑色の葉も上品。日陰にも強い品種です。", "language": "清純、尊敬、愛の誓い", "enjoy": "半日陰の庭でも育ちます。白い花の清らかさを楽しんで。"}, {"name": "モス・ローズ", "kind": "モス（オールドローズ）", "origin": "ヨーロッパ（17世紀）", "history": "蕾や茎に苔（モス）のような細毛が生える変わり種。ヴィクトリア朝の花言葉ブームで愛されました。", "feature": "ピンクの八重咲きで、蕾を包む苔から松脂のような香りがします。", "language": "愛の告白、清らかな愛、無邪気", "enjoy": "蕾の苔を指で触ると香ります。開花前の姿も見どころです。"}, {"name": "ブラッシュ・ノワゼット", "kind": "ノワゼット（オールドローズ）", "origin": "アメリカ（1811年頃）", "history": "アメリカで生まれた最初のバラ品種のひとつ。小さな花を房状に咲かせる系統の先駆けです。", "feature": "淡いピンクの小輪が房になって咲き、クローブのような香り。よく伸びます。", "language": "愛、美、温かい心", "enjoy": "フェンスや壁面に誘引して、花のシャワーを楽しみましょう。"}, {"name": "バフ・ビューティー", "kind": "ハイブリッドムスク", "origin": "イギリス（1939年）", "history": "ムスク系の香りを持つ系統の名花。自然な樹形で庭に溶け込む姿が愛されています。", "feature": "アプリコット色の中輪房咲きで、ムスクの甘い香り。秋にはローズヒップも楽しめます。", "language": "温かい心、感謝、幸福", "enjoy": "半日陰でも育ちます。秋の赤い実も観賞できます。"}, {"name": "ニュードーン", "kind": "つるバラ（クライミング）", "origin": "アメリカ（1930年）", "history": "「新しい夜明け」の名を持つ、世界で最初に特許を取得した植物のひとつ。殿堂入りのつるバラです。", "feature": "淡いピンクの大輪で、四季咲き性のあるつるバラ。丈夫で育てやすい名花です。", "language": "希望、愛、幸福", "enjoy": "アーチに誘引すれば春から秋まで花が楽しめます。"}, {"name": "芳純（ほうじゅん）", "kind": "ハイブリッドティー", "origin": "日本・京成バラ園（1981年）", "history": "日本を代表する育種家・鈴木省三氏が作出した薔薇。芳しい香りと純粋な色が名の由来です。", "feature": "濃いピンクの大輪で、ダマスク系の強い香り。日本の気候に合った丈夫な品種です。", "language": "愛情、感謝、幸福", "enjoy": "香りの良さは世界レベル。切り花にして香りを堪能して。"}, {"name": "聖火（せいか）", "kind": "ハイブリッドティー", "origin": "日本・京成バラ園（1966年）", "history": "1964年東京オリンピックの聖火にちなんで名付けられた、日本の名花です。", "feature": "鮮やかな朱赤の大輪で、花もちが良く、切り花としても人気があります。", "language": "情熱、希望、愛情", "enjoy": "明るい色で庭が華やぎます。記念の花束にも。"}, {"name": "伊豆の踊子", "kind": "フロリバンダ", "origin": "日本・京成バラ園（2001年）", "history": "川端康成の小説『伊豆の踊子』にちなむ名。日本の文学と薔薇が出会った品種です。", "feature": "明るい黄色の中輪房咲きで、次々と花を咲かせます。丈夫で育てやすい薔薇です。", "language": "友情、平和、幸福", "enjoy": "黄色い花は庭を明るくします。花がら摘みで長く咲かせて。"}, {"name": "マダム・ヴィオレ", "kind": "ハイブリッドティー", "origin": "日本・寺西菊雄（1985年）", "history": "日本の育種家・寺西菊雄氏が作出した、藤色の名花。紫系バラの傑作と称されます。", "feature": "淡い藤色の大輪で、波打つ花びらが優雅。香りも上品です。", "language": "気品、夢かなう、温かい心", "enjoy": "夕暮れの光で色が深まります。白い花と合わせると引き立ちます。"}];
+const TALK = {"start": {"text": "ようこそ、薔薇の降る庭へ。わたくしはローズ。この庭の案内人ですわ。今日はどんな気持ちでいらしたの？", "choices": [["少し疲れている", "tired"], ["不安なことがある", "anxious"], ["寂しい気持ち", "lonely"], ["元気がほしい", "energy"], ["ただ散歩したい", "stroll"]]}, "tired": {"text": "まあ、お疲れなのね。よくここまで来てくれましたわ。薔薇もね、咲くためには冬の眠りが必要なのよ。あなたの疲れは、頑張った証拠ですわ。", "choices": [["休みたい", "tired_rest"], ["頑張りすぎたかも", "tired_hard"], ["眠れない日が続いて", "tired_sleep"]]}, "tired_rest": {"text": "ええ、休みましょう。あのベンチに座って、花びらが降るのを眺めるだけでいいの。何もしない時間は、心の栄養ですわよ。", "choices": [["座って深呼吸する", "walk"]]}, "tired_hard": {"text": "頑張り屋さんなのね。でもね、薔薇は棘で自分を守るでしょう？　あなたも、自分の心を守っていいのよ。無理は美徳ではありませんわ。", "choices": [["少し力を抜いてみる", "walk"]]}, "tired_sleep": {"text": "眠れない夜は、考えごとが花びらのように舞ってしまうのね。今夜は温かいお茶を飲んで、今日できたことを三つ数えてみて。小さなことで十分ですわ。", "choices": [["数えてみるね", "walk"]]}, "anxious": {"text": "不安なのね。心配ごとがあると、心は曇り空のようになるわ。でも、雲の上ではいつも太陽が輝いているのよ。何が気がかりなのかしら。", "choices": [["先のことが心配", "anxious_future"], ["失敗が怖い", "anxious_fail"], ["人の目が気になる", "anxious_eyes"]]}, "anxious_future": {"text": "先のことは、まだ咲いていない蕾のようなもの。蕾は、咲く日を心配したりしないでしょう？　今日できる小さな一歩だけで十分ですわ。", "choices": [["今日の一歩を考える", "walk"]]}, "anxious_fail": {"text": "失敗はね、剪定のようなものよ。切られた枝から、新しい芽が出るの。あなたが挑戦したこと自体が、もう立派な花ですわ。", "choices": [["挑戦した自分を認める", "walk"]]}, "anxious_eyes": {"text": "人の目は、庭を眺める人それぞれ。でも、あなたの人生の庭師は、あなた自身よ。他の誰の物差しでも、あなたの美しさは測れませんわ。", "choices": [["自分の物差しを信じる", "walk"]]}, "lonely": {"text": "寂しいのね。そばに来て。薔薇は一輪でも美しいけれど、こうして集まると庭になるでしょう。あなたも、誰かとつながれる人ですわよ。", "choices": [["誰かと話したい", "lonely_talk"], ["ひとりが長くて", "lonely_alone"], ["分かってもらえない気がして", "lonely_mis"]]}, "lonely_talk": {"text": "じゃあ、わたくしとお話ししましょう。あなたの声を聞かせて。話すことで心はほぐれるものよ。いつでもこの庭にいらしてね。", "choices": [["ありがとう、話せて嬉しい", "walk"]]}, "lonely_alone": {"text": "ひとりの時間は、根を張る時間でもあるの。冬の薔薇は静かだけれど、春には必ず咲くわ。あなたの春も、必ず来ますわよ。", "choices": [["春を待ってみる", "walk"]]}, "lonely_mis": {"text": "分かってもらえないと感じるときは、香りの届かない場所にいるだけかもしれないわ。あなたの香りは、必ず届く人がいます。まず、わたくしには届いていますわよ。", "choices": [["届いているんだね", "walk"]]}, "energy": {"text": "元気がほしいのね。任せてちょうだい。この庭の薔薇たちは、朝露を浴びて今日も元気いっぱいよ。あなたにも、その雫を分けてあげるわ。", "choices": [["背中を押してほしい", "energy_push"], ["自信がほしい", "energy_conf"], ["笑いたい", "energy_laugh"]]}, "energy_push": {"text": "いいこと？　あなたは思っているよりずっと強い人よ。ここまで歩いてきた道のりが、その証拠。さあ、胸を張って。世界はあなたの舞台ですわ。", "choices": [["胸を張ってみる", "walk"]]}, "energy_conf": {"text": "自信はね、大きな花ではなく、小さな蕾の積み重ね。今日できたことを一つ思い出して。それがあなたの蕾よ。やがて大輪になりますわ。", "choices": [["できたことを思い出す", "walk"]]}, "energy_laugh": {"text": "おほほ、笑いたいのね。じゃあ秘密を教えてあげる。わたくし、昨日の雨で花びらが全部お辞儀してしまって、庭中が挨拶合戦だったのよ。……ほら、少し笑えたでしょう？", "choices": [["笑えた、ありがとう", "walk"]]}, "stroll": {"text": "まあ、素敵。理由のない散歩は、心への一番の贈り物よ。ゆっくり歩きましょう。足元の花びらも、空の色も、全部あなたのものよ。", "choices": [["ゆっくり歩く", "walk"]]}, "walk": {"text": "ほら、花びらが降ってきたわ。深呼吸して。薔薇の香りが、あなたの心の曇りを少しずつ晴らしていくでしょう。次はどうしたい？", "choices": [["薔薇の香りを楽しむ", "walk_scent"], ["空を見上げる", "walk_sky"], ["お茶が飲みたい", "walk_tea"]]}, "walk_scent": {"text": "いい香りでしょう。香りは記憶と心に直接届くのよ。今日のこの香りを覚えておいて。辛い日には、思い出すだけで少し楽になれるわ。", "choices": [["覚えておくね", "closing"]]}, "walk_sky": {"text": "空は広いでしょう。あなたの悩みも、空から見れば小さな雲ひとつ。雲は流れて、やがて晴れるのよ。あなたの心も、きっと晴れますわ。", "choices": [["晴れる気がしてきた", "closing"]]}, "walk_tea": {"text": "まあ、お茶会のお誘いね。温かい紅茶は心をほぐしてくれるわ。お茶会のページで、今日のおすすめ紅茶を用意しているのよ。", "choices": [["あとで飲んでみる", "closing"]]}, "closing": {"text": "今日の散歩はここまでかしら。あなたの心が、来たときより少し晴れていたら嬉しいわ。またいつでも、この庭にいらしてね。", "choices": [["もう少し話す", "start"], ["ありがとう、また来るね", "end"]]}, "end": {"text": "ええ、待っているわ。どうぞ素敵な一日を。薔薇の香りが、あなたの行く先を優しく包みますように。", "end": true, "choices": [["最初から散歩する", "start"]]}};
+
+/* falling petals (heavier in the garden) */
+(function(){
+ const box=document.getElementById('petals');
+ for(let i=0;i<44;i++){
+  const d=document.createElement('div');d.className='petal';
+  const s=9+Math.random()*14;
+  d.style.width=s+'px';d.style.height=(s*0.82)+'px';
+  d.style.left=(Math.random()*100)+'vw';
+  d.style.animationDuration=(9+Math.random()*13)+'s';
+  d.style.animationDelay=(-Math.random()*20)+'s';
+  d.style.opacity=(0.32+Math.random()*0.42).toFixed(2);
+  box.appendChild(d);
+ }
+})();
+
+/* blooming rose field */
+(function(){
+ const field=document.getElementById('gardenField');
+ const colors=[['#f7c8d8','#e56b93','#b03060'],['#ffffff','#f6d7e0','#d96b8f'],['#f9d976','#f0b429','#c47f17'],
+  ['#f6a5c0','#e2547e','#9c2b55'],['#e8c8f0','#b07cc6','#7d4a94'],['#f8b4a0','#ec7a5c','#b84a2e'],
+  ['#d94f70','#a62e57','#6e1738']];
+ for(let i=0;i<110;i++){
+  const leaf=document.createElement('div');leaf.className='leaf';
+  const ls=14+Math.random()*26;
+  leaf.style.width=ls+'px';leaf.style.height=(ls*0.55)+'px';
+  leaf.style.left=(Math.random()*98)+'%';
+  leaf.style.top=(52+Math.random()*44)+'%';
+  leaf.style.transform='rotate('+(Math.random()*70-35)+'deg)';
+  field.appendChild(leaf);
+ }
+ for(let i=0;i<90;i++){
+  const c=colors[Math.floor(Math.random()*colors.length)];
+  const depth=Math.random();
+  const size=16+depth*46;
+  const b=document.createElement('div');b.className='bloom';
+  b.style.width=size+'px';b.style.height=size+'px';
+  b.style.left=(Math.random()*96)+'%';
+  b.style.top=(38+depth*52)+'%';
+  b.style.zIndex=Math.floor(depth*10);
+  b.style.background='repeating-radial-gradient(circle at 50% 46%, '+c[0]+' 0 14%, '+c[1]+' 15% 30%, '+c[2]+' 31% 40%, '+c[1]+' 41% 58%, '+c[2]+' 59% 72%, '+c[1]+' 73% 100%)';
+  b.style.animationDuration=(2.4+Math.random()*2.6)+'s';
+  b.style.animationDelay=(-Math.random()*3)+'s';
+  field.appendChild(b);
+ }
+})();
+
+/* music */
+const bgm=document.getElementById('bgm'); bgm.volume=0.22;
+let musicOn=true;
+const musicBtn=document.getElementById('musicBtn');
+function tryPlay(){ if(musicOn){ const pr=bgm.play(); if(pr) pr.catch(()=>{}); } }
+tryPlay();
+document.addEventListener('pointerdown',()=>tryPlay());
+musicBtn.addEventListener('click',e=>{
+ e.stopPropagation(); musicOn=!musicOn;
+ musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
+ if(musicOn) tryPlay(); else bgm.pause();
+});
+
+/* conversation with Rose */
+const talkText=document.getElementById('talkText');
+const choicesBox=document.getElementById('choices');
+let typing=false,typeTimer=null,fullText='',heart=8,steps=0;
+function setHeart(v){
+ heart=Math.max(0,Math.min(100,v));
+ document.getElementById('heartFill').style.width=heart+'%';
+ document.getElementById('heartPct').textContent=heart+'%';
+}
+function typeTalk(text,done){
+ fullText=text;typing=true;choicesBox.innerHTML='';
+ let i=0;talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);
+ typeTimer=setInterval(()=>{
+  i++;talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(i>=text.length){finishTalk(done);}
+ },36);
+ talkText._done=done;
+}
+function finishTalk(done){
+ clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+ const cb=done||talkText._done; if(cb) cb();
+}
+document.getElementById('talkWindow').addEventListener('click',()=>{ if(typing) finishTalk(); });
+function goNode(id){
+ const node=TALK[id]; if(!node) return;
+ steps++;
+ if(id==='start'&&steps>1){ setHeart(30); }
+ else if(node.end){ setHeart(100); }
+ else{ setHeart(Math.min(96,heart+13)); }
+ typeTalk(node.text,()=>{
+  choicesBox.innerHTML='';
+  (node.choices||[]).forEach(([label,next],idx)=>{
+   const b=document.createElement('button');b.type='button';b.className='choice';
+   b.textContent=label;b.style.animationDelay=(idx*0.12)+'s';
+   b.addEventListener('click',()=>goNode(next));
+   choicesBox.appendChild(b);
+  });
+ });
+}
+setHeart(8);
+goNode('start');
+
+/* rose of the day (Asia/Tokyo date) */
+function jstToday(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const [y,m,d]=parts.split('-').map(Number);
+ return {y,m,d,days:Math.floor(Date.UTC(y,m-1,d)/86400000)};
+}
+const today=jstToday();
+const todayIdx=(((today.days+11)%ROSES.length)+ROSES.length)%ROSES.length;
+const tomorrowIdx=(todayIdx+1)%ROSES.length;
+let shownIdx=todayIdx;
+const $=id=>document.getElementById(id);
+function showRose(idx,isToday){
+ shownIdx=idx;const r=ROSES[idx];
+ $('roseDate').textContent=isToday?today.y+'年'+today.m+'月'+today.d+'日　―　本日の薔薇':'薔薇の図書室より';
+ $('roseName').textContent=r.name;
+ $('roseTags').innerHTML='';
+ [r.kind,r.origin].forEach(x=>{const s=document.createElement('span');s.className='tag';s.textContent=x;$('roseTags').appendChild(s);});
+ $('roseHistory').textContent=r.history;
+ $('roseFeature').textContent=r.feature;
+ $('roseLang').textContent='「'+r.language+'」';
+ $('roseEnjoy').textContent=r.enjoy;
+ $('tomorrowRose').innerHTML='';
+ if(isToday){
+  $('tomorrowRose').append('明日の薔薇は ');
+  const b=document.createElement('b');b.textContent='「'+ROSES[tomorrowIdx].name+'」';$('tomorrowRose').appendChild(b);
+  $('tomorrowRose').append(' ですわ。お楽しみに。');
+ }else{
+  const back=document.createElement('button');
+  back.className='act ghost';back.type='button';back.textContent='今日の薔薇に戻る';
+  back.addEventListener('click',()=>showRose(todayIdx,true));
+  $('tomorrowRose').appendChild(back);
+ }
+}
+$('roseShareBtn').addEventListener('click',()=>{
+ const r=ROSES[shownIdx];
+ const text='今日の薔薇は「'+r.name+'」\\n花言葉は「'+r.language+'」\\n― ローズのお茶会「薔薇の降る庭」より\\n#ローズのお茶会';
+ const url='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
+  +'&url='+encodeURIComponent('https://blueskyasteroid-cmd.github.io/rose-tea-party/garden.html');
+ window.open(url,'_blank','noopener,width=560,height=520');
+});
+showRose(todayIdx,true);
+
+/* rose library */
+function renderRoseList(){
+ const q=$('roseSearch').value.trim();
+ const list=$('roseList');list.innerHTML='';let n=0;
+ ROSES.forEach((r,i)=>{
+  if(q&&!(r.name.includes(q)||r.kind.includes(q)||r.origin.includes(q))) return;
+  n++;
+  const b=document.createElement('button');b.type='button';b.className='rose-item';
+  const nm=document.createElement('div');nm.className='n';nm.textContent=r.name;
+  if(i===todayIdx){const s=document.createElement('span');s.className='today';s.textContent='今日';nm.appendChild(s);}
+  const kd=document.createElement('div');kd.className='k';kd.textContent=r.kind;
+  b.appendChild(nm);b.appendChild(kd);
+  b.addEventListener('click',()=>{
+   showRose(i,i===todayIdx);
+   document.getElementById('roseSec').scrollIntoView({behavior:'smooth'});
+  });
+  list.appendChild(b);
+ });
+ $('roseLibCount').textContent=n+' 種の薔薇が咲いておりますわ。';
+}
+$('roseSearch').addEventListener('input',renderRoseList);
+renderRoseList();
+</script>
+</body>
+</html>

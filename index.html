@@ -48,14 +48,14 @@ body{
 #musicBtn{border:1px solid rgba(185,138,62,.55);background:rgba(255,240,246,.95);
  color:var(--rose-deep);border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
 #musicBtn:hover{background:#fff}
-nav.corner-nav{position:sticky;top:10px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+nav.corner-nav{position:static;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
  background:rgba(255,226,238,.88);backdrop-filter:blur(8px);border:1px solid rgba(217,107,143,.5);border-radius:999px;
  padding:8px 10px;margin-bottom:38px;box-shadow:0 10px 28px rgba(142,36,71,.22)}
 nav.corner-nav a{font-family:inherit;text-decoration:none;color:#fff5f7;background:linear-gradient(180deg,#c94f7c,#9c2b55);
  border:1px solid rgba(255,213,224,.85);border-radius:999px;padding:8px 18px;font-size:14px;letter-spacing:.1em;white-space:nowrap;
  box-shadow:0 5px 14px rgba(156,43,85,.32);transition:transform .15s}
 nav.corner-nav a:hover{transform:translateY(-1px)}
-section{scroll-margin-top:96px}
+section{scroll-margin-top:24px}
 .wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:26px 20px 80px}
 header{text-align:center;margin-bottom:54px}
 header .en{font-family:inherit;font-style:italic;letter-spacing:.34em;color:var(--gold);font-size:15px;text-transform:uppercase}
@@ -155,6 +155,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;
  <a href="#zukanSec">セリフ図鑑</a>
  <a href="#teaSec">今日のおすすめ紅茶</a>
  <a href="#libSec">お茶の図書室</a>
+ <a href="garden.html">ローズと散歩</a>
  <button id="musicBtn" type="button">♪ 音楽：入</button>
 </nav>
 <header>
@@ -177,6 +178,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;
    <div class="btn-row">
     <button class="act ghost" id="favBtn" type="button">♡ お気に入り</button>
     <button class="act ghost" id="copyBtn" type="button">セリフをコピー</button>
+    <button class="act ghost" id="shareBtn" type="button">セリフをXで共有</button>
     <button class="act primary" id="nextBtn" type="button">次のセリフを聞く</button>
    </div>
   </div>
@@ -349,6 +351,12 @@ document.getElementById('copyBtn').addEventListener('click',async e=>{
  try{ await navigator.clipboard.writeText(fullLine); btn.textContent='コピーしましたわ'; }
  catch(err){ btn.textContent='コピーできませんでした'; }
  setTimeout(()=>btn.textContent='セリフをコピー',1800);
+});
+document.getElementById('shareBtn').addEventListener('click',()=>{
+ const text='「'+fullLine+'」\n― ローズのお茶会「令嬢の独り言」より\n#ローズのお茶会';
+ const url='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
+   +'&url='+encodeURIComponent('https://blueskyasteroid-cmd.github.io/rose-tea-party/');
+ window.open(url,'_blank','noopener,width=560,height=520');
 });
 document.getElementById('favBtn').addEventListener('click',()=>{
  if(currentIdx<0) return;
