@@ -202,7 +202,8 @@ function goNode(id){
  if(id==='start'&&steps>1)setHeart(30);
  else if(node.end)setHeart(100);
  else setHeart(Math.min(96,heart+12));
- const line=Array.isArray(node.text)?node.text[Math.floor(Math.random()*node.text.length)]:node.text;
+ let line=Array.isArray(node.text)?node.text[Math.floor(Math.random()*node.text.length)]:node.text;
+ if(line&&typeof line==='object'){namePlate.textContent=line.speaker;line=line.text;}
  typeTalk(line,()=>{
   choicesBox.innerHTML='';
   (node.choices||[]).forEach(([label,next],idx)=>{
