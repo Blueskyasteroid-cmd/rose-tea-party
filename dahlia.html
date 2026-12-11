@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ダリヤの衣装部屋｜ロザリーのお茶会</title>
+<meta name="description" content="赤と金色をモチーフにしたダリヤの衣装部屋。ふんわりしたお嬢様言葉で話す優しいお姉様ダリヤと、選択肢で会話が進みます。">
+<meta name="keywords" content="ダリヤの衣装部屋,ダリヤ,ロザリーのお茶会,会話,選択肢">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://blueskyasteroid-cmd.github.io/rose-tea-party/dahlia.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ダリヤの衣装部屋｜ロザリーのお茶会">
+<meta property="og:description" content="赤と金色をモチーフにしたダリヤの衣装部屋。ふんわりしたお嬢様言葉で話す優しいお姉様ダリヤと、選択肢で会話が進みます。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/dahlia.html">
+<meta property="og:image" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"ダリヤの衣装部屋｜ロザリーのお茶会","url":"https://blueskyasteroid-cmd.github.io/rose-tea-party/dahlia.html","description":"赤と金色をモチーフにしたダリヤの衣装部屋。ふんわりしたお嬢様言葉で話す優しいお姉様ダリヤと、選択肢で会話が進みます。","inLanguage":"ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Akabara Cinderella";src:url("font.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+:root{--accent:#a62e2e;--accent2:#6e1738;--ink:#43303a;--muted:#8a6d78;--gold:#b98a3e;--card:rgba(255,252,248,.94)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Akabara Cinderella","Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--ink);line-height:1.9;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(1100px 620px at 12% -5%,#ffd9c9 0%,transparent 62%),
+ radial-gradient(950px 580px at 92% 8%,#ffd9c9 0%,transparent 58%),
+ linear-gradient(180deg,#fff4ec 0%,#ffd9c9 45%,#f2b8a0 100%)}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-4vh;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#e56b6b,#a6122e);opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-4vh) rotate(0deg)}100%{transform:translateY(108vh) rotate(340deg)}}
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:26px 20px 80px}
+nav.corner-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+ background:rgba(255,255,255,.72);border:1px solid var(--accent);border-radius:999px;
+ padding:8px 10px;margin-bottom:34px;box-shadow:0 10px 28px rgba(67,48,58,.18)}
+nav.corner-nav a{text-decoration:none;color:#fff;background:linear-gradient(180deg,var(--accent),var(--accent2));
+ border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 15px;font-size:13px;letter-spacing:.08em;white-space:nowrap;transition:transform .15s}
+nav.corner-nav a:hover{transform:translateY(-1px)}
+nav.corner-nav a.here{outline:2px solid var(--gold);outline-offset:1px}
+#musicBtn{border:1px solid rgba(185,138,62,.55);background:rgba(255,252,248,.95);color:var(--accent2);
+ border-radius:999px;padding:7px 15px;font-family:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+header{text-align:center;margin-bottom:28px}
+header .en{font-style:italic;letter-spacing:.34em;color:var(--gold);font-size:15px;text-transform:uppercase}
+header h1{font-size:clamp(36px,8vw,58px);letter-spacing:.14em;color:var(--accent2);font-weight:800;margin:10px 0 6px}
+header .sub{color:var(--muted);letter-spacing:.14em;font-size:14px}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;max-width:420px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#scene{position:relative;height:300px;border-radius:22px;overflow:hidden;margin-bottom:44px;
+ border:1px solid rgba(185,138,62,.45);box-shadow:0 18px 44px rgba(67,48,58,.2);
+ background:linear-gradient(180deg,#fff1e6 0%,#ffd9c9 40%,#e8c9a0 100%)}
+.bloom{position:absolute;border-radius:50%;transform-origin:50% 100%;animation:sway ease-in-out infinite alternate;box-shadow:0 3px 8px rgba(67,48,58,.25)}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.leaf{position:absolute;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#8fce7a,#4e7d3a);opacity:.85}
+section{margin-bottom:48px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{font-size:clamp(25px,5vw,33px);letter-spacing:.18em;color:var(--accent2)}
+.card{background:var(--card);border:1px solid rgba(185,138,62,.4);border-radius:20px;padding:34px 30px;
+ box-shadow:0 18px 44px rgba(67,48,58,.13);position:relative}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(185,138,62,.28);border-radius:14px;pointer-events:none}
+.game-window{position:relative;background:linear-gradient(180deg,rgba(52,36,44,.95),rgba(36,24,32,.97));
+ border:2px solid var(--accent);border-radius:14px;padding:34px 26px 26px;min-height:168px;cursor:pointer;
+ box-shadow:inset 0 0 0 4px rgba(255,255,255,.06),0 14px 34px rgba(36,24,32,.35)}
+.name-plate{position:absolute;top:-16px;left:20px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff;
+ border:1px solid rgba(255,255,255,.75);border-radius:8px;padding:2px 20px;letter-spacing:.3em;font-size:15px;font-weight:700}
+#talkText{color:#fffafc;font-size:clamp(18px,4.4vw,23px);line-height:1.95;letter-spacing:.05em;min-height:3.9em}
+#talkText .cursor{display:inline-block;width:.55em;height:1.05em;vertical-align:-.16em;background:#fff;margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.choice{font-family:inherit;cursor:pointer;text-align:left;font-size:16px;letter-spacing:.08em;color:var(--accent2);
+ background:linear-gradient(180deg,#ffffff,#ffd9c9);border:1px solid var(--accent);border-radius:999px;
+ padding:12px 24px;transition:transform .15s;opacity:0;transform:translateY(8px);animation:choiceIn .45s ease forwards}
+.choice:hover{transform:translateY(-1px)}
+.choice::before{content:"❦ ";color:var(--accent)}
+@keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
+.heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
+#heartFill{height:100%;width:8%;background:linear-gradient(90deg,#e56b6b,var(--accent),var(--accent2));border-radius:99px;transition:width .8s ease}
+#heartPct{color:var(--accent);font-size:14px;white-space:nowrap}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;letter-spacing:.08em}
+footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em}
+footer a{color:var(--accent)}
+@media(max-width:560px){.card{padding:28px 18px}#scene{height:230px}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<div class="wrap">
+<nav class="corner-nav" aria-label="お部屋への移動">
+ <a href="index.html">お茶会</a>
+ <a href="garden.html">薔薇の降る庭</a>
+ <a href="suisen.html">水仙の図書館</a>
+ <a href="dahlia.html" class="here">ダリヤの衣装部屋</a>
+ <a href="momo.html">桃の茶室</a>
+ <a href="sazanka.html">サザンカの控室</a>
+ <a href="suzuran.html">鈴蘭のバルコニー</a>
+ <a href="yuri.html">百合のキッチン</a>
+ <a href="annabelle.html">アナベルの寝室</a>
+ <a href="kiku.html">キクの塔</a>
+ <button id="musicBtn" type="button">♪ 音楽：入</button>
+</nav>
+<header>
+ <div class="en">Dahlia Dressing Room</div>
+ <h1>ダリヤの衣装部屋</h1>
+ <p class="sub">赤と金色の衣装部屋で、優しいお姉様ダリヤと</p>
+ <div class="orn">❦</div>
+</header>
+<div id="scene" aria-hidden="true"></div>
+<section>
+ <div class="sec-head"><h2>ダリヤと話す</h2></div>
+ <div class="card">
+  <div class="game-window" id="talkWindow" title="クリックで全文表示">
+   <div class="name-plate" id="namePlate">ダリヤ</div>
+   <p id="talkText"></p>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="heart-row">
+   <span class="heart-label">心の晴れ具合</span>
+   <div class="heart-bar"><div id="heartFill"></div></div>
+   <span id="heartPct"></span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、ダリヤとの会話が進みます。</p>
+ </div>
+</section>
+<footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
+</div>
+<script>
+const TALK = {"b0s0": {"text": "お出かけなら、歩くたびに揺れる裾が素敵よ。あなたの笑顔が一番のアクセサリーですけれどね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b0s1": {"text": "特別な日には、少し背伸びした一着を。鏡の中のあなたが、きっと背中を押してくれますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b0s2": {"text": "普段着こそ、自分へのご褒美よ。好きな色をひとつ取り入れるだけで、一日が華やぎますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b0": {"text": "まあ、嬉しい。服選びは、自分を好きになる練習ですもの。どんな場面で着るのかしら。", "choices": [["お出かけ用", "b0s0"], ["特別な日用", "b0s1"], ["普段着を可愛く", "b0s2"]]}, "b1s0": {"text": "見た目は、あなたの魅力のほんの一部。姿勢をすっと伸ばすだけで、印象はぐっと変わりますのよ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b1s1": {"text": "比べる必要なんてございませんわ。ダリヤにも色々な色があるでしょう。あなたの色が、一番素敵なの。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b1s2": {"text": "失敗しても、ドレスの裾を払って微笑めば大丈夫。あなたなら、きっと素敵に立ち直れますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b1": {"text": "あらあら、大丈夫よ。自信は、ドレスのように少しずつ身につけるもの。わたくしがお手伝いしますわ。", "choices": [["見た目が気になる", "b1s0"], ["人と比べてしまう", "b1s1"], ["失敗が怖い", "b1s2"]]}, "b2s0": {"text": "よく頑張りましたわね。今日のあなたは、もう十分に立派よ。ゆっくり休んでちょうだい。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b2s1": {"text": "人付き合いは、ドレスの紐みたいに絡まることもあるわ。少し緩めて、自分の時間を大切にしてね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b2s2": {"text": "眠いときは、無理をしないこと。美しさは、よく眠ることから生まれますのよ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b2": {"text": "まあ、お疲れなのね。こちらへどうぞ。柔らかい椅子に座って、温かいお茶を召し上がれ。", "choices": [["仕事で疲れた", "b2s0"], ["人間関係で疲れた", "b2s1"], ["眠い", "b2s2"]]}, "b3s0": {"text": "まあ、当然ですわ。あなたの素敵さに、やっと周りが気づいたのね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b3s1": {"text": "おめでとう。努力の花が咲いたのね。今日は少し贅沢をして、自分を祝ってあげて。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b3s2": {"text": "小さな幸せを見つけられるあなたは、とても豊かな人よ。その感性を、大切にしてね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b3": {"text": "まあ、素敵。嬉しいお知らせは、衣装部屋の鏡まで輝かせますわ。聞かせてちょうだい。", "choices": [["褒められた", "b3s0"], ["目標を達成した", "b3s1"], ["小さな幸せ", "b3s2"]]}, "b4s0": {"text": "ダリヤの花言葉は「華麗」「優雅」。あなたにも、そんな言葉が似合いますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b4s1": {"text": "赤は情熱、金色は輝き。どちらも、あなたの中にもあるものよ。わたくしは、それを引き出すお手伝いがしたいの。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b4s2": {"text": "日当たりと水やりが大切よ。人も同じ。光と優しさで、ぐんぐん育ちますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b4": {"text": "まあ、わたくしのこと？　嬉しいわ。ダリヤは夏から秋に咲く、華やかな花ですのよ。", "choices": [["花言葉は？", "b4s0"], ["なぜ赤と金色なの？", "b4s1"], ["育て方は？", "b4s2"]]}, "start": {"text": ["あら、いらっしゃい。わたくしはダリヤ。ここは衣装部屋よ。あなたに似合う一着、一緒に選びましょうね。", "まあ、素敵なお客様。わたくし、ダリヤと申します。赤と金色に囲まれて、今日はどんな気分なのかしら。", "ようこそ、衣装部屋へ。ドレスの裾が揺れる音って、なんだか心が躍りますわよね。あなたはどう？"], "choices": [["似合う服を選びたい", "b0"], ["自信が持てない", "b1"], ["疲れている", "b2"], ["嬉しいことがあった", "b3"], ["ダリヤのことを知りたい", "b4"]]}, "a0": {"text": "まあ、よくお似合い。赤は、あなたの情熱を引き立てますわ。鏡の中の笑顔、素敵よ。", "choices": [["ありがとう", "closing"]]}, "a1": {"text": "金色は、あなたの輝きをそっと後押ししてくれるわ。控えめに光るものが、上品でおすすめよ。", "choices": [["ありがとう", "closing"]]}, "a2": {"text": "ほら、その笑顔。どんなドレスよりも、あなたを美しく見せますわ。忘れないでね。", "choices": [["ありがとう", "closing"]]}, "activity": {"text": "さあ、衣装部屋を少し見て回りましょう。ドレスも、帽子も、靴も。あなたの心がときめくものを探してね。", "choices": [["赤いドレスを試す", "a0"], ["金色のアクセサリーを選ぶ", "a1"], ["鏡の前で微笑む", "a2"]]}, "closing": {"text": ["今日は楽しかったわ。またいつでもいらしてね。あなたの笑顔に会えるのを、楽しみにしていますわ。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "ええ、お待ちしていますわ。どうぞ素敵な一日を。あなたの歩く道に、花が咲きますように。", "choices": [["最初から話す", "start"]], "end": true}};
+const BLOOMS = [["#f6a5a5", "#d94f4f", "#8e1f2f"], ["#f9d976", "#e9b93c", "#b8860b"], ["#ffffff", "#f6d7d7", "#c94f6b"]];
+(function(){
+ const box=document.getElementById('petals');
+ for(let i=0;i<36;i++){
+  const d=document.createElement('div');d.className='petal';
+  const s=9+Math.random()*13;
+  d.style.width=s+'px';d.style.height=(s*0.82)+'px';
+  d.style.left=(Math.random()*100)+'vw';
+  d.style.animationDuration=(10+Math.random()*13)+'s';
+  d.style.animationDelay=(-Math.random()*20)+'s';
+  d.style.opacity=(0.5+Math.random()*0.45).toFixed(2);
+  box.appendChild(d);
+ }
+ const scene=document.getElementById('scene');
+ for(let i=0;i<90;i++){
+  const leaf=document.createElement('div');leaf.className='leaf';
+  const ls=13+Math.random()*24;
+  leaf.style.width=ls+'px';leaf.style.height=(ls*0.55)+'px';
+  leaf.style.left=(Math.random()*98)+'%';
+  leaf.style.top=(54+Math.random()*42)+'%';
+  leaf.style.transform='rotate('+(Math.random()*70-35)+'deg)';
+  scene.appendChild(leaf);
+ }
+ for(let i=0;i<80;i++){
+  const c=BLOOMS[Math.floor(Math.random()*BLOOMS.length)];
+  const depth=Math.random();const size=15+depth*44;
+  const b=document.createElement('div');b.className='bloom';
+  b.style.width=size+'px';b.style.height=size+'px';
+  b.style.left=(Math.random()*96)+'%';
+  b.style.top=(40+depth*50)+'%';
+  b.style.zIndex=Math.floor(depth*10);
+  b.style.background='repeating-radial-gradient(circle at 50% 46%, '+c[0]+' 0 14%, '+c[1]+' 15% 30%, '+c[2]+' 31% 40%, '+c[1]+' 41% 58%, '+c[2]+' 59% 72%, '+c[1]+' 73% 100%)';
+  b.style.animationDuration=(2.4+Math.random()*2.6)+'s';
+  b.style.animationDelay=(-Math.random()*3)+'s';
+  scene.appendChild(b);
+ }
+})();
+const bgm=document.getElementById('bgm');bgm.volume=0.22;
+let musicOn=true;const musicBtn=document.getElementById('musicBtn');
+function tryPlay(){if(musicOn){const pr=bgm.play();if(pr)pr.catch(()=>{});}}
+tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
+musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
+ musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
+ if(musicOn)tryPlay();else bgm.pause();});
+const talkText=document.getElementById('talkText');
+const choicesBox=document.getElementById('choices');
+const namePlate=document.getElementById('namePlate');
+let typing=false,typeTimer=null,fullText='',heart=8,steps=0;
+function setHeart(v){heart=Math.max(0,Math.min(100,v));
+ document.getElementById('heartFill').style.width=heart+'%';
+ document.getElementById('heartPct').textContent=heart+'%';}
+function typeTalk(text,done){
+ fullText=text;typing=true;choicesBox.innerHTML='';
+ let i=0;talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);
+ typeTimer=setInterval(()=>{
+  i++;talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(i>=text.length)finishTalk(done);
+ },36);
+ talkText._done=done;
+}
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+ const cb=done||talkText._done;if(cb)cb();}
+document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
+function goNode(id){
+ const node=TALK[id];if(!node)return;
+ steps++;
+ if(node.speaker)namePlate.textContent=node.speaker;
+ else namePlate.textContent='ダリヤ';
+ if(id==='start'&&steps>1)setHeart(30);
+ else if(node.end)setHeart(100);
+ else setHeart(Math.min(96,heart+12));
+ const line=Array.isArray(node.text)?node.text[Math.floor(Math.random()*node.text.length)]:node.text;
+ typeTalk(line,()=>{
+  choicesBox.innerHTML='';
+  (node.choices||[]).forEach(([label,next],idx)=>{
+   const b=document.createElement('button');b.type='button';b.className='choice';
+   b.textContent=label;b.style.animationDelay=(idx*0.12)+'s';
+   b.addEventListener('click',()=>goNode(next));
+   choicesBox.appendChild(b);
+  });
+ });
+}
+setHeart(8);goNode('start');
+</script>
+</body>
+</html>

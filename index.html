@@ -150,6 +150,13 @@ button.ghost{background:transparent;color:var(--rose-deep);border:1px solid rgba
 .serif-item .heard-mark{color:#fff;background:var(--rose);border-radius:99px;font-size:11px;padding:0 9px;margin-left:6px;letter-spacing:.14em}
 .serif-item .fav{position:absolute;top:8px;right:10px;border:none;background:none;cursor:pointer;font-size:17px;color:#d8a7b8;padding:2px}
 .serif-item .fav.on{color:var(--rose)}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.room-card{display:block;text-decoration:none;color:var(--ink);border-radius:16px;padding:22px 20px;
+ border:1px solid rgba(185,138,62,.45);box-shadow:0 10px 26px rgba(92,21,48,.12);transition:transform .15s}
+.room-card:hover{transform:translateY(-3px)}
+.room-card .rn{font-size:21px;font-weight:800;letter-spacing:.1em}
+.room-card .rc{font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.room-card .rd{font-size:14px;margin-top:8px;line-height:1.8}
 .faq details{border-bottom:1px solid rgba(185,138,62,.35);padding:12px 4px}
 .faq summary{cursor:pointer;color:var(--rose-deep);letter-spacing:.06em;font-size:16px}
 .faq p{margin-top:8px;font-size:15px}
@@ -173,6 +180,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;
  <a href="#teaSec">今日のおすすめ紅茶</a>
  <a href="#libSec">お茶の図書室</a>
  <a href="garden.html">ロザリーと散歩</a>
+ <a href="#roomsSec">お部屋めぐり</a>
  <button id="musicBtn" type="button">♪ 音楽：入</button>
 </nav>
 <header>
@@ -249,6 +257,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;
   <div class="chips" id="kindChips"></div>
   <div class="tea-list" id="teaList"></div>
   <p class="hint" id="libCount"></p>
+ </div>
+</section>
+
+<section id="roomsSec">
+ <div class="sec-head"><div class="en">Rooms</div><h2>お部屋めぐり</h2></div>
+ <div class="card">
+  <p class="hint" style="margin:0 0 18px">お茶会の奥には、八つのお部屋があります。気になるお部屋の扉を開けてみてね。</p>
+  <div class="room-grid">
+   <a class="room-card" style="background:linear-gradient(160deg,#fffdf2,#f7e39a)" href="suisen.html"><div class="rn" style="color:#6d5510">水仙の図書館</div><div class="rc">水仙と話す</div><p class="rd">白と黄色の静かな図書館。気弱で内気だけれど芯の強い水仙と、30以上の会話パターン。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#fff4ec,#f2b8a0)" href="dahlia.html"><div class="rn" style="color:#6e1738">ダリヤの衣装部屋</div><div class="rc">ダリヤと話す</div><p class="rd">赤と金色の衣装部屋。ふんわりしたお嬢様言葉の、優しいお姉様ダリヤが迎えてくれます。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#fff5f0,#ffc9b8)" href="momo.html"><div class="rn" style="color:#7c3527">桃の茶室</div><div class="rc">桃と話す</div><p class="rd">桃の花の和風茶室。妾・其方と話す平安貴族風の桃が、琴と舞で迎えてくれます。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#fdf2f2,#eeb8c4)" href="sazanka.html"><div class="rn" style="color:#5c1530">サザンカの控室</div><div class="rc">サザンカと話す</div><p class="rd">京都風の言葉で「旅人殿」と迎えてくれる、しっとりした控室です。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#f2fbf2,#b8e0c8)" href="suzuran.html"><div class="rn" style="color:#1f4a2e">鈴蘭のバルコニー</div><div class="rc">鈴蘭とマリーゴールドと話す</div><p class="rd">少し毒舌な鈴蘭と、間抜けで可愛い取り巻きマリーゴールドのバルコニー。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#fff8ec,#ffd9a0)" href="yuri.html"><div class="rn" style="color:#6e3410">百合のキッチン</div><div class="rc">百合と話す</div><p class="rd">大胆な話し方の百合が、温かいご飯を作ってくれるキッチンです。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#f0f4ff,#b8ccf2)" href="annabelle.html"><div class="rn" style="color:#2e3a7c">アナベルの寝室</div><div class="rc">アナベルと話す</div><p class="rd">雨の日が好きな、ギャルっぽくて寂しがりなアナベルの寝室。「旅人ちゃん」と呼んでくれます。</p></a>
+   <a class="room-card" style="background:linear-gradient(160deg,#fdf6e8,#eed9a8)" href="kiku.html"><div class="rn" style="color:#5c4410">キクの塔</div><div class="rc">キクと話す</div><p class="rd">わし・そなたと話す、神っぽく達観した大人びた子供キクの塔。大正時代の話し方です。</p></a>
+  </div>
  </div>
 </section>
 

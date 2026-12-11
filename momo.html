@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桃の茶室｜ロザリーのお茶会</title>
+<meta name="description" content="桃の花をモチーフにした和風の茶室。妾・其方と話す平安貴族風の桃と、琴や舞の話をしながら選択肢で会話が進みます。">
+<meta name="keywords" content="桃の茶室,桃,ロザリーのお茶会,会話,選択肢">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://blueskyasteroid-cmd.github.io/rose-tea-party/momo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="桃の茶室｜ロザリーのお茶会">
+<meta property="og:description" content="桃の花をモチーフにした和風の茶室。妾・其方と話す平安貴族風の桃と、琴や舞の話をしながら選択肢で会話が進みます。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/momo.html">
+<meta property="og:image" content="https://blueskyasteroid-cmd.github.io/rose-tea-party/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"桃の茶室｜ロザリーのお茶会","url":"https://blueskyasteroid-cmd.github.io/rose-tea-party/momo.html","description":"桃の花をモチーフにした和風の茶室。妾・其方と話す平安貴族風の桃と、琴や舞の話をしながら選択肢で会話が進みます。","inLanguage":"ja"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Akabara Cinderella";src:url("font.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+:root{--accent:#c25e4e;--accent2:#7c3527;--ink:#43303a;--muted:#8a6d78;--gold:#b98a3e;--card:rgba(255,252,248,.94)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Akabara Cinderella","Shippori Mincho","Hiragino Mincho ProN",serif;color:var(--ink);line-height:1.9;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(1100px 620px at 12% -5%,#ffe3d9 0%,transparent 62%),
+ radial-gradient(950px 580px at 92% 8%,#ffe3d9 0%,transparent 58%),
+ linear-gradient(180deg,#fff5f0 0%,#ffe3d9 45%,#ffc9b8 100%)}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-4vh;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffb7a5,#e56b7e);opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-4vh) rotate(0deg)}100%{transform:translateY(108vh) rotate(340deg)}}
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:26px 20px 80px}
+nav.corner-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+ background:rgba(255,255,255,.72);border:1px solid var(--accent);border-radius:999px;
+ padding:8px 10px;margin-bottom:34px;box-shadow:0 10px 28px rgba(67,48,58,.18)}
+nav.corner-nav a{text-decoration:none;color:#fff;background:linear-gradient(180deg,var(--accent),var(--accent2));
+ border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:7px 15px;font-size:13px;letter-spacing:.08em;white-space:nowrap;transition:transform .15s}
+nav.corner-nav a:hover{transform:translateY(-1px)}
+nav.corner-nav a.here{outline:2px solid var(--gold);outline-offset:1px}
+#musicBtn{border:1px solid rgba(185,138,62,.55);background:rgba(255,252,248,.95);color:var(--accent2);
+ border-radius:999px;padding:7px 15px;font-family:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+header{text-align:center;margin-bottom:28px}
+header .en{font-style:italic;letter-spacing:.34em;color:var(--gold);font-size:15px;text-transform:uppercase}
+header h1{font-size:clamp(36px,8vw,58px);letter-spacing:.14em;color:var(--accent2);font-weight:800;margin:10px 0 6px}
+header .sub{color:var(--muted);letter-spacing:.14em;font-size:14px}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 0;max-width:420px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#scene{position:relative;height:300px;border-radius:22px;overflow:hidden;margin-bottom:44px;
+ border:1px solid rgba(185,138,62,.45);box-shadow:0 18px 44px rgba(67,48,58,.2);
+ background:linear-gradient(180deg,#fff3ec 0%,#ffe3d9 40%,#cfe0b8 100%)}
+.bloom{position:absolute;border-radius:50%;transform-origin:50% 100%;animation:sway ease-in-out infinite alternate;box-shadow:0 3px 8px rgba(67,48,58,.25)}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.leaf{position:absolute;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#8fce7a,#4e7d3a);opacity:.85}
+section{margin-bottom:48px}
+.sec-head{text-align:center;margin-bottom:22px}
+.sec-head h2{font-size:clamp(25px,5vw,33px);letter-spacing:.18em;color:var(--accent2)}
+.card{background:var(--card);border:1px solid rgba(185,138,62,.4);border-radius:20px;padding:34px 30px;
+ box-shadow:0 18px 44px rgba(67,48,58,.13);position:relative}
+.card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(185,138,62,.28);border-radius:14px;pointer-events:none}
+.game-window{position:relative;background:linear-gradient(180deg,rgba(52,36,44,.95),rgba(36,24,32,.97));
+ border:2px solid var(--accent);border-radius:14px;padding:34px 26px 26px;min-height:168px;cursor:pointer;
+ box-shadow:inset 0 0 0 4px rgba(255,255,255,.06),0 14px 34px rgba(36,24,32,.35)}
+.name-plate{position:absolute;top:-16px;left:20px;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff;
+ border:1px solid rgba(255,255,255,.75);border-radius:8px;padding:2px 20px;letter-spacing:.3em;font-size:15px;font-weight:700}
+#talkText{color:#fffafc;font-size:clamp(18px,4.4vw,23px);line-height:1.95;letter-spacing:.05em;min-height:3.9em}
+#talkText .cursor{display:inline-block;width:.55em;height:1.05em;vertical-align:-.16em;background:#fff;margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.choice{font-family:inherit;cursor:pointer;text-align:left;font-size:16px;letter-spacing:.08em;color:var(--accent2);
+ background:linear-gradient(180deg,#ffffff,#ffe3d9);border:1px solid var(--accent);border-radius:999px;
+ padding:12px 24px;transition:transform .15s;opacity:0;transform:translateY(8px);animation:choiceIn .45s ease forwards}
+.choice:hover{transform:translateY(-1px)}
+.choice::before{content:"❦ ";color:var(--accent)}
+@keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
+.heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
+#heartFill{height:100%;width:8%;background:linear-gradient(90deg,#ffb7a5,var(--accent),var(--accent2));border-radius:99px;transition:width .8s ease}
+#heartPct{color:var(--accent);font-size:14px;white-space:nowrap}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:14px;letter-spacing:.08em}
+footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em}
+footer a{color:var(--accent)}
+@media(max-width:560px){.card{padding:28px 18px}#scene{height:230px}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+<div class="wrap">
+<nav class="corner-nav" aria-label="お部屋への移動">
+ <a href="index.html">お茶会</a>
+ <a href="garden.html">薔薇の降る庭</a>
+ <a href="suisen.html">水仙の図書館</a>
+ <a href="dahlia.html">ダリヤの衣装部屋</a>
+ <a href="momo.html" class="here">桃の茶室</a>
+ <a href="sazanka.html">サザンカの控室</a>
+ <a href="suzuran.html">鈴蘭のバルコニー</a>
+ <a href="yuri.html">百合のキッチン</a>
+ <a href="annabelle.html">アナベルの寝室</a>
+ <a href="kiku.html">キクの塔</a>
+ <button id="musicBtn" type="button">♪ 音楽：入</button>
+</nav>
+<header>
+ <div class="en">Peach Tea Room</div>
+ <h1>桃の茶室</h1>
+ <p class="sub">桃の花の和風茶室で、平安貴族風の桃と</p>
+ <div class="orn">❦</div>
+</header>
+<div id="scene" aria-hidden="true"></div>
+<section>
+ <div class="sec-head"><h2>桃と話す</h2></div>
+ <div class="card">
+  <div class="game-window" id="talkWindow" title="クリックで全文表示">
+   <div class="name-plate" id="namePlate">桃</div>
+   <p id="talkText"></p>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="heart-row">
+   <span class="heart-label">心の晴れ具合</span>
+   <div class="heart-bar"><div id="heartFill"></div></div>
+   <span id="heartPct"></span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、桃との会話が進みます。</p>
+ </div>
+</section>
+<footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
+</div>
+<script>
+const TALK = {"b0s0": {"text": "静かな調べは、水の流れのようじゃ。其方の心も、澄んでいくであろう。", "choices": [["茶室で過ごす", "activity"]]}, "b0s1": {"text": "明るい調べで、桃の花も踊り出すようじゃ。ねえ、其方も笑っておる。", "choices": [["茶室で過ごす", "activity"]]}, "b0s2": {"text": "切ない調べは、月を眺める夜に似合うのう。其方の心にも、月が昇ったかのう。", "choices": [["茶室で過ごす", "activity"]]}, "b0": {"text": "まあ、嬉しいことを言う。妾の琴は、まだまだじゃが、心を込めて弾こうぞ。どんな調べがよい？", "choices": [["静かな調べ", "b0s0"], ["明るい調べ", "b0s1"], ["切ない調べ", "b0s2"]]}, "b1s0": {"text": "袖の翻りは、桃の花びらのようじゃと言われる。……ほら、其方の目が輝いておる。", "choices": [["茶室で過ごす", "activity"]]}, "b1s1": {"text": "元気な舞は、春風のようじゃ。ねえねえ、其方も一緒に袖を振ってみぬか。", "choices": [["茶室で過ごす", "activity"]]}, "b1s2": {"text": "教えてほしいとは、殊勝じゃのう。まずは姿勢から。背筋を伸ばして、心を静かにするのじゃ。", "choices": [["茶室で過ごす", "activity"]]}, "b1": {"text": "舞じゃと？　妾の舞は、まだ拙いものじゃが……其方のためなら、袖を翻そうぞ。", "choices": [["優雅な舞", "b1s0"], ["元気な舞", "b1s1"], ["舞を教えてほしい", "b1s2"]]}, "b2s0": {"text": "よく働いたのじゃな。妾が琴を弾くゆえ、其方は目を閉じて休むがよい。", "choices": [["茶室で過ごす", "activity"]]}, "b2s1": {"text": "眠いときは、無理は禁物じゃ。茶室の隅で、少し微睡むがよい。妾が見守っておる。", "choices": [["茶室で過ごす", "activity"]]}, "b2s2": {"text": "心の重さは、衣の重ね着のようじゃ。一枚ずつ、脱いでいけば軽くなる。其方の話、聞こうぞ。", "choices": [["茶室で過ごす", "activity"]]}, "b2": {"text": "其方、疲れておるのか。茶を点てよう。桃の香りのする茶で、ほっとするがよい。", "choices": [["仕事で疲れた", "b2s0"], ["眠い", "b2s1"], ["心が重い", "b2s2"]]}, "b3s0": {"text": "先のことは、霧の中の道じゃ。一歩ずつ進めば、霧は晴れる。其方なら大丈夫じゃ。", "choices": [["茶室で過ごす", "activity"]]}, "b3s1": {"text": "失敗を恐れるのは、真剣な証拠じゃ。妾も舞の稽古で、何度も転んだのじゃよ。", "choices": [["茶室で過ごす", "activity"]]}, "b3s2": {"text": "公の前では、妾もかしこまる。じゃが、其方の前では素の妾でいられる。其方も、素の自分を大切にするがよい。", "choices": [["茶室で過ごす", "activity"]]}, "b3": {"text": "不安か。平安の世でも、人の心は同じじゃ。月は満ち欠けするが、必ずまた満ちるのじゃ。", "choices": [["先のことが心配", "b3s0"], ["失敗が怖い", "b3s1"], ["人の目が気になる", "b3s2"]]}, "b4s0": {"text": "桃の花言葉は「気立ての良さ」「私はあなたのとりこ」。……ふふ、其方に言うのは照れるのう。", "choices": [["茶室で過ごす", "activity"]]}, "b4s1": {"text": "琴の音は、心を整えてくれるのじゃ。其方と話すときも、心が澄む気がするのじゃよ。", "choices": [["茶室で過ごす", "activity"]]}, "b4s2": {"text": "公の前では、かしこまって振る舞うのじゃ。じゃが、其方の前では無邪気な妾でいたい。それが本心じゃ。", "choices": [["茶室で過ごす", "activity"]]}, "b4": {"text": "妾のことか？　照れるのう。桃の花は、春の訪れを告げる花じゃ。魔除けの力もあると言われておる。", "choices": [["花言葉は？", "b4s0"], ["なぜ琴を嗜むの？", "b4s1"], ["公の前では？", "b4s2"]]}, "start": {"text": ["あら、其方。妾は桃。この茶室へ、ようこそ。……公の前ではかしこまる妾じゃが、其方の前では、少し砕けてもよいかのう。", "ねえねえ、其方。妾、桃。琴の稽古の合間じゃ。桃の花、綺麗じゃろう？", "其方、いらっしゃいませ。……ふふ、かしこまるのは窮屈じゃ。妾と、ゆっくり話そうぞ。"], "choices": [["琴の音が聞きたい", "b0"], ["舞を見せてほしい", "b1"], ["少し疲れている", "b2"], ["不安なことがある", "b3"], ["桃のことを知りたい", "b4"]]}, "a0": {"text": "ほれ、桃の香りの茶じゃ。温かさが、心まで届くであろう。ゆっくり味わうがよい。", "choices": [["ありがとう", "closing"]]}, "a1": {"text": "琴の音は、風に乗って遠くまで届く。其方の心にも、届いておるかのう。", "choices": [["ありがとう", "closing"]]}, "a2": {"text": "桃の花は、短い春を精一杯咲くのじゃ。其方の今日も、精一杯で美しいのじゃよ。", "choices": [["ありがとう", "closing"]]}, "activity": {"text": "さて、茶室で何をしようかのう。茶を点てるか、琴を弾くか、桃の花を眺めるか。其方の好きなものを選ぶがよい。", "choices": [["お茶をいただく", "a0"], ["琴の音に耳を澄ます", "a1"], ["桃の花を眺める", "a2"]]}, "closing": {"text": ["其方、今日は楽しかったのう。また茶室へ来るがよい。妾は、琴を弾いて待っておる。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "うむ、待っておるぞ。其方の行く道に、桃の花が咲きますように。", "choices": [["最初から話す", "start"]], "end": true}};
+const BLOOMS = [["#ffd9d0", "#ffb7a5", "#e56b7e"], ["#ffffff", "#ffe3d9", "#f29bb4"], ["#fff0e6", "#ffc9b8", "#d94f70"]];
+(function(){
+ const box=document.getElementById('petals');
+ for(let i=0;i<36;i++){
+  const d=document.createElement('div');d.className='petal';
+  const s=9+Math.random()*13;
+  d.style.width=s+'px';d.style.height=(s*0.82)+'px';
+  d.style.left=(Math.random()*100)+'vw';
+  d.style.animationDuration=(10+Math.random()*13)+'s';
+  d.style.animationDelay=(-Math.random()*20)+'s';
+  d.style.opacity=(0.5+Math.random()*0.45).toFixed(2);
+  box.appendChild(d);
+ }
+ const scene=document.getElementById('scene');
+ for(let i=0;i<90;i++){
+  const leaf=document.createElement('div');leaf.className='leaf';
+  const ls=13+Math.random()*24;
+  leaf.style.width=ls+'px';leaf.style.height=(ls*0.55)+'px';
+  leaf.style.left=(Math.random()*98)+'%';
+  leaf.style.top=(54+Math.random()*42)+'%';
+  leaf.style.transform='rotate('+(Math.random()*70-35)+'deg)';
+  scene.appendChild(leaf);
+ }
+ for(let i=0;i<80;i++){
+  const c=BLOOMS[Math.floor(Math.random()*BLOOMS.length)];
+  const depth=Math.random();const size=15+depth*44;
+  const b=document.createElement('div');b.className='bloom';
+  b.style.width=size+'px';b.style.height=size+'px';
+  b.style.left=(Math.random()*96)+'%';
+  b.style.top=(40+depth*50)+'%';
+  b.style.zIndex=Math.floor(depth*10);
+  b.style.background='repeating-radial-gradient(circle at 50% 46%, '+c[0]+' 0 14%, '+c[1]+' 15% 30%, '+c[2]+' 31% 40%, '+c[1]+' 41% 58%, '+c[2]+' 59% 72%, '+c[1]+' 73% 100%)';
+  b.style.animationDuration=(2.4+Math.random()*2.6)+'s';
+  b.style.animationDelay=(-Math.random()*3)+'s';
+  scene.appendChild(b);
+ }
+})();
+const bgm=document.getElementById('bgm');bgm.volume=0.22;
+let musicOn=true;const musicBtn=document.getElementById('musicBtn');
+function tryPlay(){if(musicOn){const pr=bgm.play();if(pr)pr.catch(()=>{});}}
+tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
+musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
+ musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
+ if(musicOn)tryPlay();else bgm.pause();});
+const talkText=document.getElementById('talkText');
+const choicesBox=document.getElementById('choices');
+const namePlate=document.getElementById('namePlate');
+let typing=false,typeTimer=null,fullText='',heart=8,steps=0;
+function setHeart(v){heart=Math.max(0,Math.min(100,v));
+ document.getElementById('heartFill').style.width=heart+'%';
+ document.getElementById('heartPct').textContent=heart+'%';}
+function typeTalk(text,done){
+ fullText=text;typing=true;choicesBox.innerHTML='';
+ let i=0;talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);
+ typeTimer=setInterval(()=>{
+  i++;talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(i>=text.length)finishTalk(done);
+ },36);
+ talkText._done=done;
+}
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+ const cb=done||talkText._done;if(cb)cb();}
+document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
+function goNode(id){
+ const node=TALK[id];if(!node)return;
+ steps++;
+ if(node.speaker)namePlate.textContent=node.speaker;
+ else namePlate.textContent='桃';
+ if(id==='start'&&steps>1)setHeart(30);
+ else if(node.end)setHeart(100);
+ else setHeart(Math.min(96,heart+12));
+ const line=Array.isArray(node.text)?node.text[Math.floor(Math.random()*node.text.length)]:node.text;
+ typeTalk(line,()=>{
+  choicesBox.innerHTML='';
+  (node.choices||[]).forEach(([label,next],idx)=>{
+   const b=document.createElement('button');b.type='button';b.className='choice';
+   b.textContent=label;b.style.animationDelay=(idx*0.12)+'s';
+   b.addEventListener('click',()=>goNode(next));
+   choicesBox.appendChild(b);
+  });
+ });
+}
+setHeart(8);goNode('start');
+</script>
+</body>
+</html>
