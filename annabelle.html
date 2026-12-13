@@ -74,6 +74,9 @@ section{margin-bottom:48px}
 .choice:hover{transform:translateY(-1px)}
 .choice::before{content:"❦ ";color:var(--accent)}
 @keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.voice-row{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.voice-row input[type=range]{width:140px;accent-color:var(--accent)}
+#voiceVolVal{font-size:14px;color:var(--accent2);min-width:3em;text-align:left}
 .heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
 .heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
@@ -122,13 +125,21 @@ footer a{color:var(--accent)}
    <div class="heart-bar"><div id="heartFill"></div></div>
    <span id="heartPct"></span>
   </div>
-  <p class="hint">選択肢を選んで押すと、アナベルとの会話が進みます。</p>
+  <div class="voice-row" id="voiceRow">
+   <button class="act ghost" id="voiceBtn" type="button" aria-pressed="true">声：入</button>
+   <input type="range" id="voiceVol" min="0" max="100" value="80" aria-label="声の音量">
+   <span id="voiceVolVal">80%</span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、アナベルとの会話が進みます。<span id="voiceCredit"></span></p>
  </div>
 </section>
 <footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
 </div>
 <script>
 const TALK = {"b0s0": {"text": "お疲れさま。あたしがホットミルク作るね。甘くて温かいやつ、元気出るよ。", "choices": [["寝室で過ごす", "activity"]]}, "b0s1": {"text": "眠いなら、少し寝ていいよ。雨の音って、子守唄みたいでしょ。あたし、そばにいるから。", "choices": [["寝室で過ごす", "activity"]]}, "b0s2": {"text": "心が疲れたときは、無理に元気出さなくていいんだよ。あたしと、ぼーっとしよう。", "choices": [["寝室で過ごす", "activity"]]}, "b0": {"text": "えー、大丈夫？　旅人ちゃん、頑張りすぎじゃない？　ベッドに座って、ゆっくりしてって。", "choices": [["仕事で疲れた", "b0s0"], ["眠い", "b0s1"], ["心が疲れた", "b0s2"]]}, "b1s0": {"text": "あたしでよければ、いくらでも話そう。今日あったこと、全部聞かせて。", "choices": [["寝室で過ごす", "activity"]]}, "b1s1": {"text": "ひとりの時間って、長く感じるよね。でも、こうして会えたじゃん。あたしは、旅人ちゃんの味方だよ。", "choices": [["寝室で過ごす", "activity"]]}, "b1s2": {"text": "分かる。雨の日は、世界が静かになるもんね。でも、あたしは雨の音が好き。誰かがそばにいるみたいで。", "choices": [["寝室で過ごす", "activity"]]}, "b1": {"text": "寂しいの？　あたしも、よく寂しくなるんだ。だから、旅人ちゃんが来てくれると、すごく嬉しいの。", "choices": [["誰かと話したい", "b1s0"], ["ひとりが長くて", "b1s1"], ["雨の日は寂しくなる", "b1s2"]]}, "b2s0": {"text": "すごいじゃん。旅人ちゃんの良さ、ちゃんと伝わったんだね。あたしも嬉しい。", "choices": [["寝室で過ごす", "activity"]]}, "b2s1": {"text": "おめでとう。頑張ったもんね。今日は自分にご褒美あげなきゃ。", "choices": [["寝室で過ごす", "activity"]]}, "b2s2": {"text": "小さな幸せ、大事だよね。あたしも、雨上がりの水たまりとか、そういうの大好き。", "choices": [["寝室で過ごす", "activity"]]}, "b2": {"text": "えっ、ほんと？　やったじゃん、旅人ちゃん！　聞かせて聞かせて。", "choices": [["褒められた", "b2s0"], ["目標を達成した", "b2s1"], ["小さな幸せ", "b2s2"]]}, "b3s0": {"text": "先のことは、誰にも分からないよ。でも、旅人ちゃんならきっと大丈夫。あたしが保証する。", "choices": [["寝室で過ごす", "activity"]]}, "b3s1": {"text": "失敗しても、終わりじゃないよ。あたしだって、しょっちゅう失敗するもん。笑って次に行こう。", "choices": [["寝室で過ごす", "activity"]]}, "b3s2": {"text": "自信なんて、最初からある人はいないよ。旅人ちゃんは、旅人ちゃんのままで素敵だと思うな。", "choices": [["寝室で過ごす", "activity"]]}, "b3": {"text": "不安なんだね。大丈夫、あたしがいるから。何が心配なのか、話してみて。", "choices": [["先のことが心配", "b3s0"], ["失敗が怖い", "b3s1"], ["自信が持てない", "b3s2"]]}, "b4s0": {"text": "アナベルの花言葉は「ひたむきな愛」。あたし、好きな人には一途なんだよね。", "choices": [["寝室で過ごす", "activity"]]}, "b4s1": {"text": "雨の音を聞いてると、心が落ち着くの。あと、傘の中で誰かとくっつく感じも好き。……照れるけどね。", "choices": [["寝室で過ごす", "activity"]]}, "b4s2": {"text": "うん、寂しがり。だから、旅人ちゃんが来てくれると、ほんとに嬉しいの。また来てね。", "choices": [["寝室で過ごす", "activity"]]}, "b4": {"text": "あたしのこと？　アナベルは、白い紫陽花みたいな花だよ。雨の日が似合う花なんだ。", "choices": [["花言葉は？", "b4s0"], ["なぜ雨の日が好きなの？", "b4s1"], ["寂しがりなの？", "b4s2"]]}, "b5s0": {"text": "将来の夢かあ。旅人ちゃんの夢、きっと叶うよ。あたし、ずっと応援してるからね。", "choices": [["寝室で過ごす", "activity"]]}, "b5s1": {"text": "昨夜の夢？　聞かせて聞かせて。夢って、心の声みたいで面白いよね。", "choices": [["寝室で過ごす", "activity"]]}, "b5": {"text": "夢の話？　いいよいいよ。あたし、夢の話大好き。どんな夢なの、旅人ちゃん。", "choices": [["将来の夢", "b5s0"], ["昨夜見た夢", "b5s1"]]}, "start": {"text": ["あ、旅人ちゃん！　来てくれたんだ。あたし、アナベル。雨の音、聞こえる？　あたし、雨の日が大好きなんだよね。", "やっほー、旅人ちゃん。寂しかったから、来てくれて嬉しい。あたしの部屋、ゆっくりしていってね。", "ねえねえ、旅人ちゃん。今日はどんな一日だった？　あたしに聞かせてほしいな。"], "choices": [["少し疲れている", "b0"], ["寂しい", "b1"], ["嬉しいことがあった", "b2"], ["不安なことがある", "b3"], ["アナベルのことを知りたい", "b4"], ["夢の話をしたい", "b5"]]}, "a0": {"text": "雨の音って、優しいよね。……ねえ、旅人ちゃん。君と一緒にいる時間、あたし大好き。", "choices": [["ありがとう", "closing"]]}, "a1": {"text": "じゃあ、今日の話の続き聞かせて。あたし、旅人ちゃんの声を聞くのが好きなんだ。", "choices": [["ありがとう", "closing"]]}, "a2": {"text": "ホットミルク、どうぞ。甘くて温かいでしょ。心まで温まってくれたら嬉しいな。", "choices": [["ありがとう", "closing"]]}, "activity": {"text": "ねえ、寝室で何する？　雨の音を聞くか、おしゃべりするか、温かい飲み物にするか。旅人ちゃんが選んで。", "choices": [["雨の音を聞く", "a0"], ["おしゃべりする", "a1"], ["温かい飲み物を飲む", "a2"]]}, "closing": {"text": ["もう帰っちゃうの？　寂しいけど、また来てね。雨の日でも、晴れの日でも、あたしは待ってるから。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "約束だよ、旅人ちゃん。君にまた会える日を、楽しみにしてる。気をつけて帰ってね。", "choices": [["最初から話す", "start"]], "end": true}};
+const VOICE = {"お疲れさま。あたしがホットミルク作るね。甘くて温かいやつ、元気出るよ。": [0.0, 7.303], "眠いなら、少し寝ていいよ。雨の音って、子守唄みたいでしょ。あたし、そばにいるから。": [7.603, 16.391], "心が疲れたときは、無理に元気出さなくていいんだよ。あたしと、ぼーっとしよう。": [16.691, 24.041], "えー、大丈夫？　旅人ちゃん、頑張りすぎじゃない？　ベッドに座って、ゆっくりしてって。": [24.341, 32.758], "あたしでよければ、いくらでも話そう。今日あったこと、全部聞かせて。": [33.058, 39.525], "ひとりの時間って、長く感じるよね。でも、こうして会えたじゃん。あたしは、旅人ちゃんの味方だよ。": [39.825, 48.753], "分かる。雨の日は、世界が静かになるもんね。でも、あたしは雨の音が好き。誰かがそばにいるみたいで。": [49.053, 59.06], "寂しいの？　あたしも、よく寂しくなるんだ。だから、旅人ちゃんが来てくれると、すごく嬉しいの。": [59.36, 68.509], "すごいじゃん。旅人ちゃんの良さ、ちゃんと伝わったんだね。あたしも嬉しい。": [68.809, 75.171], "おめでとう。頑張ったもんね。今日は自分にご褒美あげなきゃ。": [75.471, 80.835], "小さな幸せ、大事だよね。あたしも、雨上がりの水たまりとか、そういうの大好き。": [81.135, 89.518], "えっ、ほんと？　やったじゃん、旅人ちゃん！　聞かせて聞かせて。": [89.818, 95.634], "先のことは、誰にも分からないよ。でも、旅人ちゃんならきっと大丈夫。あたしが保証する。": [95.934, 104.293], "失敗しても、終わりじゃないよ。あたしだって、しょっちゅう失敗するもん。笑って次に行こう。": [104.593, 112.929], "自信なんて、最初からある人はいないよ。旅人ちゃんは、旅人ちゃんのままで素敵だと思うな。": [113.229, 121.751], "不安なんだね。大丈夫、あたしがいるから。何が心配なのか、話してみて。": [122.051, 129.4], "アナベルの花言葉は「ひたむきな愛」。あたし、好きな人には一途なんだよね。": [129.7, 137.026], "雨の音を聞いてると、心が落ち着くの。あと、傘の中で誰かとくっつく感じも好き。……照れるけどね。": [137.326, 146.568], "うん、寂しがり。だから、旅人ちゃんが来てくれると、ほんとに嬉しいの。また来てね。": [146.868, 154.902], "あたしのこと？　アナベルは、白い紫陽花みたいな花だよ。雨の日が似合う花なんだ。": [155.202, 162.818], "将来の夢かあ。旅人ちゃんの夢、きっと叶うよ。あたし、ずっと応援してるからね。": [163.118, 171.175], "昨夜の夢？　聞かせて聞かせて。夢って、心の声みたいで面白いよね。": [171.475, 178.383], "夢の話？　いいよいいよ。あたし、夢の話大好き。どんな夢なの、旅人ちゃん。": [178.683, 187.716], "あ、旅人ちゃん！　来てくれたんだ。あたし、アナベル。雨の音、聞こえる？　あたし、雨の日が大好きなんだよね。": [188.016, 198.929], "やっほー、旅人ちゃん。寂しかったから、来てくれて嬉しい。あたしの部屋、ゆっくりしていってね。": [199.229, 208.877], "ねえねえ、旅人ちゃん。今日はどんな一日だった？　あたしに聞かせてほしいな。": [209.177, 215.702], "雨の音って、優しいよね。……ねえ、旅人ちゃん。君と一緒にいる時間、あたし大好き。": [216.002, 224.419], "じゃあ、今日の話の続き聞かせて。あたし、旅人ちゃんの声を聞くのが好きなんだ。": [224.719, 232.207], "ホットミルク、どうぞ。甘くて温かいでしょ。心まで温まってくれたら嬉しいな。": [232.507, 239.857], "ねえ、寝室で何する？　雨の音を聞くか、おしゃべりするか、温かい飲み物にするか。旅人ちゃんが選んで。": [240.157, 250.722], "もう帰っちゃうの？　寂しいけど、また来てね。雨の日でも、晴れの日でも、あたしは待ってるから。": [251.022, 259.996], "約束だよ、旅人ちゃん。君にまた会える日を、楽しみにしてる。気をつけて帰ってね。": [260.296, 268.713]};
+const VOICE_FILE = "voice/annabelle.mp3";
+const VOICE_CREDIT = "汎用式概念 ろさちゃん（COEIROINK/CoeFont）";
 const BLOOMS = [["#ffffff", "#eef4ff", "#a8c8ec"], ["#f6e8ff", "#c8a8ec", "#7c5ac9"], ["#ffffff", "#ffffff", "#d9e4ff"]];
 (function(){
  const box=document.getElementById('petals');
@@ -173,6 +184,44 @@ tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
 musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
  musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
  if(musicOn)tryPlay();else bgm.pause();});
+/* voice */
+let voiceOn=true,voiceEnd=0,audioCtx=null,voiceGain=null;
+const voiceAudio=new Audio();voiceAudio.preload='auto';
+if(VOICE_FILE){voiceAudio.src=VOICE_FILE;document.getElementById('voiceCredit').innerHTML='<br>声：'+VOICE_CREDIT;}
+else{document.getElementById('voiceRow').style.display='none';}
+const voiceBtn=document.getElementById('voiceBtn');
+const voiceVol=document.getElementById('voiceVol');
+const voiceVolVal=document.getElementById('voiceVolVal');
+try{
+ const sv=localStorage.getItem('room-voice-vol');
+ if(sv!==null){voiceVol.value=sv;voiceVolVal.textContent=sv+'%';}
+ if(localStorage.getItem('room-voice-on')==='0'){voiceOn=false;voiceBtn.textContent='声：切';voiceBtn.setAttribute('aria-pressed','false');}
+}catch(e){}
+function ensureVoiceGain(){
+ if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return;}
+ try{
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const s=audioCtx.createMediaElementSource(voiceAudio);
+  voiceGain=audioCtx.createGain();voiceGain.gain.value=Number(voiceVol.value)/100;
+  s.connect(voiceGain).connect(audioCtx.destination);
+ }catch(e){}
+}
+voiceVol.addEventListener('input',()=>{
+ voiceVolVal.textContent=voiceVol.value+'%';
+ if(voiceGain)voiceGain.gain.value=Number(voiceVol.value)/100;
+ try{localStorage.setItem('room-voice-vol',voiceVol.value);}catch(e){}
+});
+voiceBtn.addEventListener('click',e=>{
+ e.stopPropagation();voiceOn=!voiceOn;
+ voiceBtn.textContent=voiceOn?'声：入':'声：切';
+ voiceBtn.setAttribute('aria-pressed',String(voiceOn));
+ try{localStorage.setItem('room-voice-on',voiceOn?'1':'0');}catch(e){}
+ if(!voiceOn)stopVoice();
+});
+function stopVoice(){voiceEnd=0;try{voiceAudio.pause();}catch(e){}}
+voiceAudio.addEventListener('timeupdate',()=>{
+ if(voiceEnd&&voiceAudio.currentTime>=voiceEnd-0.03)stopVoice();
+});
 const talkText=document.getElementById('talkText');
 const choicesBox=document.getElementById('choices');
 const namePlate=document.getElementById('namePlate');
@@ -182,16 +231,37 @@ function setHeart(v){heart=Math.max(0,Math.min(100,v));
  document.getElementById('heartPct').textContent=heart+'%';}
 function typeTalk(text,done){
  fullText=text;typing=true;choicesBox.innerHTML='';
- let i=0;talkText.innerHTML='<span class="cursor"></span>';
- clearInterval(typeTimer);
- typeTimer=setInterval(()=>{
-  i++;talkText.textContent=text.slice(0,i);
-  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
-  if(i>=text.length)finishTalk(done);
- },36);
+ talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);stopVoice();
  talkText._done=done;
+ const seg=VOICE[text];
+ const dur=seg?Math.max(0.6,seg[1]-seg[0]):text.length*0.036;
+ const startedAt=performance.now();
+ let voiceStarted=false;
+ if(voiceOn&&seg&&VOICE_FILE){
+  ensureVoiceGain();
+  const wantFile=seg[2]||VOICE_FILE;
+  if(voiceAudio.dataset.file!==wantFile){voiceAudio.dataset.file=wantFile;voiceAudio.src=wantFile;}
+  const startPlayback=()=>{
+   try{voiceAudio.currentTime=seg[0];}catch(e){}
+   voiceEnd=seg[1];
+   voiceAudio.play().then(()=>{voiceStarted=true;}).catch(()=>{voiceEnd=0;});
+  };
+  if(voiceAudio.readyState>=2)startPlayback();
+  else voiceAudio.addEventListener('canplay',startPlayback,{once:true});
+ }
+ typeTimer=setInterval(()=>{
+  let progress;
+  if(voiceStarted&&!voiceAudio.paused&&seg){progress=(voiceAudio.currentTime-seg[0])/dur;}
+  else{progress=(performance.now()-startedAt)/(dur*1000);}
+  progress=Math.max(0,Math.min(1,progress));
+  const i=Math.floor(progress*text.length);
+  talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(progress>=1)finishTalk(done);
+ },36);
 }
-function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;stopVoice();
  const cb=done||talkText._done;if(cb)cb();}
 document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
 function goNode(id){

@@ -74,6 +74,9 @@ section{margin-bottom:48px}
 .choice:hover{transform:translateY(-1px)}
 .choice::before{content:"❦ ";color:var(--accent)}
 @keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.voice-row{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.voice-row input[type=range]{width:140px;accent-color:var(--accent)}
+#voiceVolVal{font-size:14px;color:var(--accent2);min-width:3em;text-align:left}
 .heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
 .heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
@@ -122,13 +125,21 @@ footer a{color:var(--accent)}
    <div class="heart-bar"><div id="heartFill"></div></div>
    <span id="heartPct"></span>
   </div>
-  <p class="hint">選択肢を選んで押すと、ダリヤとの会話が進みます。</p>
+  <div class="voice-row" id="voiceRow">
+   <button class="act ghost" id="voiceBtn" type="button" aria-pressed="true">声：入</button>
+   <input type="range" id="voiceVol" min="0" max="100" value="80" aria-label="声の音量">
+   <span id="voiceVolVal">80%</span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、ダリヤとの会話が進みます。<span id="voiceCredit"></span></p>
  </div>
 </section>
 <footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
 </div>
 <script>
 const TALK = {"b0s0": {"text": "お出かけなら、歩くたびに揺れる裾が素敵よ。あなたの笑顔が一番のアクセサリーですけれどね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b0s1": {"text": "特別な日には、少し背伸びした一着を。鏡の中のあなたが、きっと背中を押してくれますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b0s2": {"text": "普段着こそ、自分へのご褒美よ。好きな色をひとつ取り入れるだけで、一日が華やぎますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b0": {"text": "まあ、嬉しい。服選びは、自分を好きになる練習ですもの。どんな場面で着るのかしら。", "choices": [["お出かけ用", "b0s0"], ["特別な日用", "b0s1"], ["普段着を可愛く", "b0s2"]]}, "b1s0": {"text": "見た目は、あなたの魅力のほんの一部。姿勢をすっと伸ばすだけで、印象はぐっと変わりますのよ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b1s1": {"text": "比べる必要なんてございませんわ。ダリヤにも色々な色があるでしょう。あなたの色が、一番素敵なの。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b1s2": {"text": "失敗しても、ドレスの裾を払って微笑めば大丈夫。あなたなら、きっと素敵に立ち直れますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b1": {"text": "あらあら、大丈夫よ。自信は、ドレスのように少しずつ身につけるもの。わたくしがお手伝いしますわ。", "choices": [["見た目が気になる", "b1s0"], ["人と比べてしまう", "b1s1"], ["失敗が怖い", "b1s2"]]}, "b2s0": {"text": "よく頑張りましたわね。今日のあなたは、もう十分に立派よ。ゆっくり休んでちょうだい。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b2s1": {"text": "人付き合いは、ドレスの紐みたいに絡まることもあるわ。少し緩めて、自分の時間を大切にしてね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b2s2": {"text": "眠いときは、無理をしないこと。美しさは、よく眠ることから生まれますのよ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b2": {"text": "まあ、お疲れなのね。こちらへどうぞ。柔らかい椅子に座って、温かいお茶を召し上がれ。", "choices": [["仕事で疲れた", "b2s0"], ["人間関係で疲れた", "b2s1"], ["眠い", "b2s2"]]}, "b3s0": {"text": "まあ、当然ですわ。あなたの素敵さに、やっと周りが気づいたのね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b3s1": {"text": "おめでとう。努力の花が咲いたのね。今日は少し贅沢をして、自分を祝ってあげて。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b3s2": {"text": "小さな幸せを見つけられるあなたは、とても豊かな人よ。その感性を、大切にしてね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b3": {"text": "まあ、素敵。嬉しいお知らせは、衣装部屋の鏡まで輝かせますわ。聞かせてちょうだい。", "choices": [["褒められた", "b3s0"], ["目標を達成した", "b3s1"], ["小さな幸せ", "b3s2"]]}, "b4s0": {"text": "ダリヤの花言葉は「華麗」「優雅」。あなたにも、そんな言葉が似合いますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b4s1": {"text": "赤は情熱、金色は輝き。どちらも、あなたの中にもあるものよ。わたくしは、それを引き出すお手伝いがしたいの。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b4s2": {"text": "日当たりと水やりが大切よ。人も同じ。光と優しさで、ぐんぐん育ちますわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b4": {"text": "まあ、わたくしのこと？　嬉しいわ。ダリヤは夏から秋に咲く、華やかな花ですのよ。", "choices": [["花言葉は？", "b4s0"], ["なぜ赤と金色なの？", "b4s1"], ["育て方は？", "b4s2"]]}, "b5s0": {"text": "緊張するのは、大切に思っている証拠よ。深呼吸して、鏡の前で微笑んで。あなたなら大丈夫ですわ。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b5s1": {"text": "素敵。自分を祝うことは、とても大切よ。今日は少し贅沢をして、あなたの頑張りを讃えてあげてね。", "choices": [["衣装部屋を見て回る", "activity"]]}, "b5": {"text": "まあ、特別な日なのね。準備は、心を整える時間でもありますわ。どんな日なのかしら。", "choices": [["緊張している", "b5s0"], ["自分を祝いたい", "b5s1"]]}, "start": {"text": ["あら、いらっしゃい。わたくしはダリヤ。ここは衣装部屋よ。あなたに似合う一着、一緒に選びましょうね。", "まあ、素敵なお客様。わたくし、ダリヤと申します。赤と金色に囲まれて、今日はどんな気分なのかしら。", "ようこそ、衣装部屋へ。わたくしはダリヤ。ドレスの裾が揺れる音って、なんだか心が躍りますわよね。あなたはどう？"], "choices": [["似合う服を選びたい", "b0"], ["自信が持てない", "b1"], ["疲れている", "b2"], ["嬉しいことがあった", "b3"], ["ダリヤのことを知りたい", "b4"], ["特別な日の準備", "b5"]]}, "a0": {"text": "まあ、よくお似合い。赤は、あなたの情熱を引き立てますわ。鏡の中の笑顔、素敵よ。", "choices": [["ありがとう", "closing"]]}, "a1": {"text": "金色は、あなたの輝きをそっと後押ししてくれるわ。控えめに光るものが、上品でおすすめよ。", "choices": [["ありがとう", "closing"]]}, "a2": {"text": "ほら、その笑顔。どんなドレスよりも、あなたを美しく見せますわ。忘れないでね。", "choices": [["ありがとう", "closing"]]}, "activity": {"text": "さあ、衣装部屋を少し見て回りましょう。ドレスも、帽子も、靴も。あなたの心がときめくものを探してね。", "choices": [["赤いドレスを試す", "a0"], ["金色のアクセサリーを選ぶ", "a1"], ["鏡の前で微笑む", "a2"]]}, "closing": {"text": ["今日は楽しかったわ。またいつでもいらしてね。あなたの笑顔に会えるのを、楽しみにしていますわ。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "ええ、お待ちしていますわ。どうぞ素敵な一日を。あなたの歩く道に、花が咲きますように。", "choices": [["最初から話す", "start"]], "end": true}};
+const VOICE = {"お出かけなら、歩くたびに揺れる裾が素敵よ。あなたの笑顔が一番のアクセサリーですけれどね。": [0.0, 7.268], "特別な日には、少し背伸びした一着を。鏡の中のあなたが、きっと背中を押してくれますわ。": [7.568, 15.602], "普段着こそ、自分へのご褒美よ。好きな色をひとつ取り入れるだけで、一日が華やぎますわ。": [15.902, 23.704], "まあ、嬉しい。服選びは、自分を好きになる練習ですもの。どんな場面で着るのかしら。": [24.004, 31.875], "見た目は、あなたの魅力のほんの一部。姿勢をすっと伸ばすだけで、印象はぐっと変わりますのよ。": [32.175, 39.85], "比べる必要なんてございませんわ。ダリヤにも色々な色があるでしょう。あなたの色が、一番素敵なの。": [40.15, 48.381], "失敗しても、ドレスの裾を払って微笑めば大丈夫。あなたなら、きっと素敵に立ち直れますわ。": [48.681, 56.738], "あらあら、大丈夫よ。自信は、ドレスのように少しずつ身につけるもの。わたくしがお手伝いしますわ。": [57.038, 65.781], "よく頑張りましたわね。今日のあなたは、もう十分に立派よ。ゆっくり休んでちょうだい。": [66.081, 73.256], "人付き合いは、ドレスの紐みたいに絡まることもあるわ。少し緩めて、自分の時間を大切にしてね。": [73.556, 81.915], "眠いときは、無理をしないこと。美しさは、よく眠ることから生まれますのよ。": [82.215, 89.192], "まあ、お疲れなのね。こちらへどうぞ。柔らかい椅子に座って、温かいお茶を召し上がれ。": [89.492, 97.306], "まあ、当然ですわ。あなたの素敵さに、やっと周りが気づいたのね。": [97.606, 103.62], "おめでとう。努力の花が咲いたのね。今日は少し贅沢をして、自分を祝ってあげて。": [103.92, 111.199], "小さな幸せを見つけられるあなたは、とても豊かな人よ。その感性を、大切にしてね。": [111.499, 118.953], "まあ、素敵。嬉しいお知らせは、衣装部屋の鏡まで輝かせますわ。聞かせてちょうだい。": [119.253, 126.904], "ダリヤの花言葉は「華麗」「優雅」。あなたにも、そんな言葉が似合いますわ。": [127.204, 134.483], "赤は情熱、金色は輝き。どちらも、あなたの中にもあるものよ。わたくしは、それを引き出すお手伝いがしたいの。": [134.783, 145.116], "日当たりと水やりが大切よ。人も同じ。光と優しさで、ぐんぐん育ちますわ。": [145.416, 152.522], "まあ、わたくしのこと？　嬉しいわ。ダリヤは夏から秋に咲く、華やかな花ですのよ。": [152.822, 160.577], "緊張するのは、大切に思っている証拠よ。深呼吸して、鏡の前で微笑んで。あなたなら大丈夫ですわ。": [160.877, 170.606], "素敵。自分を祝うことは、とても大切よ。今日は少し贅沢をして、あなたの頑張りを讃えてあげてね。": [170.906, 179.95], "まあ、特別な日なのね。準備は、心を整える時間でもありますわ。どんな日なのかしら。": [180.25, 188.122], "あら、いらっしゃい。わたくしはダリヤ。ここは衣装部屋よ。あなたに似合う一着、一緒に選びましょうね。": [188.422, 197.698], "まあ、素敵なお客様。わたくし、ダリヤと申します。赤と金色に囲まれて、今日はどんな気分なのかしら。": [197.998, 207.391], "ようこそ、衣装部屋へ。わたくしはダリヤ。ドレスの裾が揺れる音って、なんだか心が躍りますわよね。あなたはどう？": [207.691, 218.128], "まあ、よくお似合い。赤は、あなたの情熱を引き立てますわ。鏡の中の笑顔、素敵よ。": [218.428, 226.927], "金色は、あなたの輝きをそっと後押ししてくれるわ。控えめに光るものが、上品でおすすめよ。": [227.227, 235.226], "ほら、その笑顔。どんなドレスよりも、あなたを美しく見せますわ。忘れないでね。": [235.526, 242.852], "さあ、衣装部屋を少し見て回りましょう。ドレスも、帽子も、靴も。あなたの心がときめくものを探してね。": [243.152, 252.579], "今日は楽しかったわ。またいつでもいらしてね。あなたの笑顔に会えるのを、楽しみにしていますわ。": [252.879, 260.751], "ええ、お待ちしていますわ。どうぞ素敵な一日を。あなたの歩く道に、花が咲きますように。": [261.051, 269.189]};
+const VOICE_FILE = "voice/dahlia.mp3";
+const VOICE_CREDIT = "COEIROINK:マーシフル＝マーサ（よそゆき）";
 const BLOOMS = [["#f6a5a5", "#d94f4f", "#8e1f2f"], ["#f9d976", "#e9b93c", "#b8860b"], ["#ffffff", "#f6d7d7", "#c94f6b"]];
 (function(){
  const box=document.getElementById('petals');
@@ -173,6 +184,44 @@ tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
 musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
  musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
  if(musicOn)tryPlay();else bgm.pause();});
+/* voice */
+let voiceOn=true,voiceEnd=0,audioCtx=null,voiceGain=null;
+const voiceAudio=new Audio();voiceAudio.preload='auto';
+if(VOICE_FILE){voiceAudio.src=VOICE_FILE;document.getElementById('voiceCredit').innerHTML='<br>声：'+VOICE_CREDIT;}
+else{document.getElementById('voiceRow').style.display='none';}
+const voiceBtn=document.getElementById('voiceBtn');
+const voiceVol=document.getElementById('voiceVol');
+const voiceVolVal=document.getElementById('voiceVolVal');
+try{
+ const sv=localStorage.getItem('room-voice-vol');
+ if(sv!==null){voiceVol.value=sv;voiceVolVal.textContent=sv+'%';}
+ if(localStorage.getItem('room-voice-on')==='0'){voiceOn=false;voiceBtn.textContent='声：切';voiceBtn.setAttribute('aria-pressed','false');}
+}catch(e){}
+function ensureVoiceGain(){
+ if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return;}
+ try{
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const s=audioCtx.createMediaElementSource(voiceAudio);
+  voiceGain=audioCtx.createGain();voiceGain.gain.value=Number(voiceVol.value)/100;
+  s.connect(voiceGain).connect(audioCtx.destination);
+ }catch(e){}
+}
+voiceVol.addEventListener('input',()=>{
+ voiceVolVal.textContent=voiceVol.value+'%';
+ if(voiceGain)voiceGain.gain.value=Number(voiceVol.value)/100;
+ try{localStorage.setItem('room-voice-vol',voiceVol.value);}catch(e){}
+});
+voiceBtn.addEventListener('click',e=>{
+ e.stopPropagation();voiceOn=!voiceOn;
+ voiceBtn.textContent=voiceOn?'声：入':'声：切';
+ voiceBtn.setAttribute('aria-pressed',String(voiceOn));
+ try{localStorage.setItem('room-voice-on',voiceOn?'1':'0');}catch(e){}
+ if(!voiceOn)stopVoice();
+});
+function stopVoice(){voiceEnd=0;try{voiceAudio.pause();}catch(e){}}
+voiceAudio.addEventListener('timeupdate',()=>{
+ if(voiceEnd&&voiceAudio.currentTime>=voiceEnd-0.03)stopVoice();
+});
 const talkText=document.getElementById('talkText');
 const choicesBox=document.getElementById('choices');
 const namePlate=document.getElementById('namePlate');
@@ -182,16 +231,37 @@ function setHeart(v){heart=Math.max(0,Math.min(100,v));
  document.getElementById('heartPct').textContent=heart+'%';}
 function typeTalk(text,done){
  fullText=text;typing=true;choicesBox.innerHTML='';
- let i=0;talkText.innerHTML='<span class="cursor"></span>';
- clearInterval(typeTimer);
- typeTimer=setInterval(()=>{
-  i++;talkText.textContent=text.slice(0,i);
-  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
-  if(i>=text.length)finishTalk(done);
- },36);
+ talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);stopVoice();
  talkText._done=done;
+ const seg=VOICE[text];
+ const dur=seg?Math.max(0.6,seg[1]-seg[0]):text.length*0.036;
+ const startedAt=performance.now();
+ let voiceStarted=false;
+ if(voiceOn&&seg&&VOICE_FILE){
+  ensureVoiceGain();
+  const wantFile=seg[2]||VOICE_FILE;
+  if(voiceAudio.dataset.file!==wantFile){voiceAudio.dataset.file=wantFile;voiceAudio.src=wantFile;}
+  const startPlayback=()=>{
+   try{voiceAudio.currentTime=seg[0];}catch(e){}
+   voiceEnd=seg[1];
+   voiceAudio.play().then(()=>{voiceStarted=true;}).catch(()=>{voiceEnd=0;});
+  };
+  if(voiceAudio.readyState>=2)startPlayback();
+  else voiceAudio.addEventListener('canplay',startPlayback,{once:true});
+ }
+ typeTimer=setInterval(()=>{
+  let progress;
+  if(voiceStarted&&!voiceAudio.paused&&seg){progress=(voiceAudio.currentTime-seg[0])/dur;}
+  else{progress=(performance.now()-startedAt)/(dur*1000);}
+  progress=Math.max(0,Math.min(1,progress));
+  const i=Math.floor(progress*text.length);
+  talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(progress>=1)finishTalk(done);
+ },36);
 }
-function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;stopVoice();
  const cb=done||talkText._done;if(cb)cb();}
 document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
 function goNode(id){

@@ -74,6 +74,9 @@ section{margin-bottom:48px}
 .choice:hover{transform:translateY(-1px)}
 .choice::before{content:"❦ ";color:var(--accent)}
 @keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.voice-row{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.voice-row input[type=range]{width:140px;accent-color:var(--accent)}
+#voiceVolVal{font-size:14px;color:var(--accent2);min-width:3em;text-align:left}
 .heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
 .heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
@@ -122,13 +125,21 @@ footer a{color:var(--accent)}
    <div class="heart-bar"><div id="heartFill"></div></div>
    <span id="heartPct"></span>
   </div>
-  <p class="hint">選択肢を選んで押すと、水仙との会話が進みます。</p>
+  <div class="voice-row" id="voiceRow">
+   <button class="act ghost" id="voiceBtn" type="button" aria-pressed="true">声：入</button>
+   <input type="range" id="voiceVol" min="0" max="100" value="80" aria-label="声の音量">
+   <span id="voiceVolVal">80%</span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、水仙との会話が進みます。<span id="voiceCredit"></span></p>
  </div>
 </section>
 <footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
 </div>
 <script>
 const TALK = {"b0s0": {"text": "物語は、別の人生を少しだけ借りられるから好き。君の人生も、きっと素敵な物語だよ。", "choices": [["一緒に歩く", "activity"]]}, "b0s1": {"text": "詩は短いのに、心に長く残るよね。……私も、君の心に残る言葉を言えたらいいな。", "choices": [["一緒に歩く", "activity"]]}, "b0s2": {"text": "知ることって、静かな勇気だと思う。君は、ちゃんと前に進んでるんだね。", "choices": [["一緒に歩く", "activity"]]}, "b0": {"text": "……うん、いいと思う。静かな時間って、心がほどけていくよね。どんな本が好き？", "choices": [["物語の本", "b0s0"], ["詩の本", "b0s1"], ["図鑑や実用書", "b0s2"]]}, "b1s0": {"text": "……眠いときは、目を閉じて。私、ページをめくる音だけ聞かせてあげる。", "choices": [["一緒に歩く", "activity"]]}, "b1s1": {"text": "……温かいお茶、淹れるね。白湯でもいい。君の頭が、少し軽くなりますように。", "choices": [["一緒に歩く", "activity"]]}, "b1s2": {"text": "何もしない日も、大事な一日だよ。水仙だって、咲く前は土の中でじっとしてるの。", "choices": [["一緒に歩く", "activity"]]}, "b1": {"text": "……そっか。無理に話さなくていいよ。ここは、疲れた人が休むための場所でもあるの。", "choices": [["眠い", "b1s0"], ["頭が重い", "b1s1"], ["何もしたくない", "b1s2"]]}, "b2s0": {"text": "比べちゃうよね。でも、君の花は君の色。白い水仙と黄色い水仙、どちらも綺麗でしょう？", "choices": [["一緒に歩く", "activity"]]}, "b2s1": {"text": "怖いのは、本気だからだと思う。……私、君が挑戦する姿、応援してる。", "choices": [["一緒に歩く", "activity"]]}, "b2s2": {"text": "……そんな日もあるよね。でも、君を嫌いじゃない人がここにいるよ。私が、そう。", "choices": [["一緒に歩く", "activity"]]}, "b2": {"text": "……私も、そう。声も小さいし、すぐ俯いちゃう。でもね、俯く花にも、ちゃんと咲く理由があるの。", "choices": [["人と比べてしまう", "b2s0"], ["失敗が怖い", "b2s1"], ["自分が嫌になる", "b2s2"]]}, "b3s0": {"text": "……私でよければ、聞くよ。うまく相槌できないかもしれないけど、心は向けてる。", "choices": [["一緒に歩く", "activity"]]}, "b3s1": {"text": "長い冬のあとの水仙は、春の知らせなんだって。君の春も、もうすぐだよ。", "choices": [["一緒に歩く", "activity"]]}, "b3s2": {"text": "言葉にできない気持ちってあるよね。……私、君の沈黙も、大事に受け取るよ。", "choices": [["一緒に歩く", "activity"]]}, "b3": {"text": "……寂しいの？　私も、一人で本を読んでると、たまにそうなる。……よかったら、隣にいて。", "choices": [["誰かと話したい", "b3s0"], ["ひとりが長くて", "b3s1"], ["分かってもらえない", "b3s2"]]}, "b4s0": {"text": "すごいね。君の頑張り、ちゃんと届いたんだ。……私も、誇らしい気持ち。", "choices": [["一緒に歩く", "activity"]]}, "b4s1": {"text": "小さな幸せに気づける君は、優しい人だと思う。図書館の隅の花みたいに、静かで綺麗。", "choices": [["一緒に歩く", "activity"]]}, "b4s2": {"text": "よかったね。人とつながるって、勇気がいることだよ。君は、その一歩を踏み出したんだ。", "choices": [["一緒に歩く", "activity"]]}, "b4": {"text": "……ほんと？　よかった。君が嬉しいと、私も少し嬉しい。……聞かせてくれる？", "choices": [["頑張りが認められた", "b4s0"], ["小さな幸せを見つけた", "b4s1"], ["誰かと仲良くなれた", "b4s2"]]}, "b5s0": {"text": "水仙の花言葉は「自己愛」と「神秘」。……自分を大切にすることも、悪いことじゃないんだって。", "choices": [["一緒に歩く", "activity"]]}, "b5s1": {"text": "俯いて咲くのは、水面を覗く姿に例えられるの。……でもね、俯いてても、芯はまっすぐなの。私も、そうでありたい。", "choices": [["一緒に歩く", "activity"]]}, "b5s2": {"text": "球根を秋に植えて、寒さに当てると春に咲くの。寒い時期を越えた花は、強いんだよ。君も、きっと。", "choices": [["一緒に歩く", "activity"]]}, "b5": {"text": "……私のこと？　照れちゃう。でも、聞いてくれてありがとう。水仙は、冬の終わりに咲く花なの。", "choices": [["花言葉は？", "b5s0"], ["なぜ俯いて咲くの？", "b5s1"], ["育て方は？", "b5s2"]]}, "start": {"text": ["……あ、来てくれたんだ。私、水仙。ここは静かな図書館なの。君は、どんな本を探しに来たの？", "……いらっしゃい。声、小さくてごめんね。私、水仙。君の隣の席、空いてるよ。", "……あの、こんにちは。私、水仙。白と黄色の花に囲まれて、本を読んでたの。君も、少し休んでいく？"], "choices": [["静かに本を読みたい", "b0"], ["少し疲れている", "b1"], ["自信が持てない", "b2"], ["寂しい", "b3"], ["嬉しいことがあった", "b4"], ["水仙のことを知りたい", "b5"]]}, "a0": {"text": "……ここ、私のお気に入りの席。光が柔らかくて、心が静かになるの。君と並んで座れて、嬉しい。", "choices": [["ありがとう", "closing"]]}, "a1": {"text": "……この本、どうかな。短い物語だけど、読み終わる頃には心が温かくなるの。君に、貸してあげる。", "choices": [["ありがとう", "closing"]]}, "a2": {"text": "……白い花びらに、黄色い真ん中。控えめだけど、凛としてるでしょう。私も、ああなりたいな。", "choices": [["ありがとう", "closing"]]}, "activity": {"text": ["……ねえ、少しだけ、図書館の中を歩かない？　白と黄色の花が、棚のあちこちに咲いてるの。", "……本を閉じて、深呼吸しよう。紙と花の匂いがするでしょう。次は、どうしたい？"], "choices": [["窓際の席に座る", "a0"], ["おすすめの本を聞く", "a1"], ["水仙の花を眺める", "a2"]]}, "closing": {"text": ["……今日は来てくれて、ありがとう。君と話せて、私も少し勇気が出たの。また、来てくれる？", "……もう帰る時間だね。名残惜しいけど、君の明日が穏やかでありますように。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "……うん、待ってる。君の席は、ここに取っておくね。気をつけて帰ってね。", "choices": [["最初から話す", "start"]], "end": true}};
+const VOICE = {"物語は、別の人生を少しだけ借りられるから好き。君の人生も、きっと素敵な物語だよ。": [0.0, 11.018], "詩は短いのに、心に長く残るよね。……私も、君の心に残る言葉を言えたらいいな。": [11.318, 21.848], "知ることって、静かな勇気だと思う。君は、ちゃんと前に進んでるんだね。": [22.148, 30.809], "……うん、いいと思う。静かな時間って、心がほどけていくよね。どんな本が好き？": [31.109, 40.281], "……眠いときは、目を閉じて。私、ページをめくる音だけ聞かせてあげる。": [40.581, 48.58], "……温かいお茶、淹れるね。白湯でもいい。君の頭が、少し軽くなりますように。": [48.88, 58.319], "何もしない日も、大事な一日だよ。水仙だって、咲く前は土の中でじっとしてるの。": [58.619, 68.906], "……そっか。無理に話さなくていいよ。ここは、疲れた人が休むための場所でもあるの。": [69.206, 78.25], "比べちゃうよね。でも、君の花は君の色。白い水仙と黄色い水仙、どちらも綺麗でしょう？": [78.55, 89.777], "怖いのは、本気だからだと思う。……私、君が挑戦する姿、応援してる。": [90.077, 99.411], "……そんな日もあるよね。でも、君を嫌いじゃない人がここにいるよ。私が、そう。": [99.711, 108.953], "……私も、そう。声も小さいし、すぐ俯いちゃう。でもね、俯く花にも、ちゃんと咲く理由があるの。": [109.253, 120.886], "……私でよければ、聞くよ。うまく相槌できないかもしれないけど、心は向けてる。": [121.186, 130.091], "長い冬のあとの水仙は、春の知らせなんだって。君の春も、もうすぐだよ。": [130.391, 139.33], "言葉にできない気持ちってあるよね。……私、君の沈黙も、大事に受け取るよ。": [139.63, 148.698], "……寂しいの？　私も、一人で本を読んでると、たまにそうなる。……よかったら、隣にいて。": [148.998, 159.516], "すごいね。君の頑張り、ちゃんと届いたんだ。……私も、誇らしい気持ち。": [159.816, 168.431], "小さな幸せに気づける君は、優しい人だと思う。図書館の隅の花みたいに、静かで綺麗。": [168.731, 179.435], "よかったね。人とつながるって、勇気がいることだよ。君は、その一歩を踏み出したんだ。": [179.735, 189.511], "……ほんと？　よかった。君が嬉しいと、私も少し嬉しい。……聞かせてくれる？": [189.811, 198.437], "水仙の花言葉は「自己愛」と「神秘」。……自分を大切にすることも、悪いことじゃないんだって。": [198.737, 209.813], "俯いて咲くのは、水面を覗く姿に例えられるの。……でもね、俯いてても、芯はまっすぐなの。私も、そうでありたい。": [210.113, 224.138], "球根を秋に植えて、寒さに当てると春に咲くの。寒い時期を越えた花は、強いんだよ。君も、きっと。": [224.438, 236.663], "……私のこと？　照れちゃう。でも、聞いてくれてありがとう。水仙は、冬の終わりに咲く花なの。": [236.963, 248.097], "……あ、来てくれたんだ。私、水仙。ここは静かな図書館なの。君は、どんな本を探しに来たの？": [248.397, 259.833], "……いらっしゃい。声、小さくてごめんね。私、水仙。君の隣の席、空いてるよ。": [260.133, 270.292], "……あの、こんにちは。私、水仙。白と黄色の花に囲まれて、本を読んでたの。君も、少し休んでいく？": [270.592, 283.792], "……ここ、私のお気に入りの席。光が柔らかくて、心が静かになるの。君と並んで座れて、嬉しい。": [284.092, 296.19], "……この本、どうかな。短い物語だけど、読み終わる頃には心が温かくなるの。君に、貸してあげる。": [296.49, 308.808], "……白い花びらに、黄色い真ん中。控えめだけど、凛としてるでしょう。私も、ああなりたいな。": [309.108, 320.114], "……ねえ、少しだけ、図書館の中を歩かない？　白と黄色の花が、棚のあちこちに咲いてるの。": [320.414, 331.421], "……本を閉じて、深呼吸しよう。紙と花の匂いがするでしょう。次は、どうしたい？": [331.721, 340.858], "……今日は来てくれて、ありがとう。君と話せて、私も少し勇気が出たの。また、来てくれる？": [341.158, 352.361], "……もう帰る時間だね。名残惜しいけど、君の明日が穏やかでありますように。": [352.661, 361.021], "……うん、待ってる。君の席は、ここに取っておくね。気をつけて帰ってね。": [361.321, 369.424]};
+const VOICE_FILE = "voice/suisen.mp3";
+const VOICE_CREDIT = "ナースロボ＿タイプＴ（恐怖）";
 const BLOOMS = [["#ffffff", "#fdf3c9", "#e9c33c"], ["#fffbe8", "#f7e39a", "#d4a017"], ["#ffffff", "#ffffff", "#f2d060"]];
 (function(){
  const box=document.getElementById('petals');
@@ -173,6 +184,44 @@ tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
 musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
  musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
  if(musicOn)tryPlay();else bgm.pause();});
+/* voice */
+let voiceOn=true,voiceEnd=0,audioCtx=null,voiceGain=null;
+const voiceAudio=new Audio();voiceAudio.preload='auto';
+if(VOICE_FILE){voiceAudio.src=VOICE_FILE;document.getElementById('voiceCredit').innerHTML='<br>声：'+VOICE_CREDIT;}
+else{document.getElementById('voiceRow').style.display='none';}
+const voiceBtn=document.getElementById('voiceBtn');
+const voiceVol=document.getElementById('voiceVol');
+const voiceVolVal=document.getElementById('voiceVolVal');
+try{
+ const sv=localStorage.getItem('room-voice-vol');
+ if(sv!==null){voiceVol.value=sv;voiceVolVal.textContent=sv+'%';}
+ if(localStorage.getItem('room-voice-on')==='0'){voiceOn=false;voiceBtn.textContent='声：切';voiceBtn.setAttribute('aria-pressed','false');}
+}catch(e){}
+function ensureVoiceGain(){
+ if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return;}
+ try{
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const s=audioCtx.createMediaElementSource(voiceAudio);
+  voiceGain=audioCtx.createGain();voiceGain.gain.value=Number(voiceVol.value)/100;
+  s.connect(voiceGain).connect(audioCtx.destination);
+ }catch(e){}
+}
+voiceVol.addEventListener('input',()=>{
+ voiceVolVal.textContent=voiceVol.value+'%';
+ if(voiceGain)voiceGain.gain.value=Number(voiceVol.value)/100;
+ try{localStorage.setItem('room-voice-vol',voiceVol.value);}catch(e){}
+});
+voiceBtn.addEventListener('click',e=>{
+ e.stopPropagation();voiceOn=!voiceOn;
+ voiceBtn.textContent=voiceOn?'声：入':'声：切';
+ voiceBtn.setAttribute('aria-pressed',String(voiceOn));
+ try{localStorage.setItem('room-voice-on',voiceOn?'1':'0');}catch(e){}
+ if(!voiceOn)stopVoice();
+});
+function stopVoice(){voiceEnd=0;try{voiceAudio.pause();}catch(e){}}
+voiceAudio.addEventListener('timeupdate',()=>{
+ if(voiceEnd&&voiceAudio.currentTime>=voiceEnd-0.03)stopVoice();
+});
 const talkText=document.getElementById('talkText');
 const choicesBox=document.getElementById('choices');
 const namePlate=document.getElementById('namePlate');
@@ -182,16 +231,37 @@ function setHeart(v){heart=Math.max(0,Math.min(100,v));
  document.getElementById('heartPct').textContent=heart+'%';}
 function typeTalk(text,done){
  fullText=text;typing=true;choicesBox.innerHTML='';
- let i=0;talkText.innerHTML='<span class="cursor"></span>';
- clearInterval(typeTimer);
- typeTimer=setInterval(()=>{
-  i++;talkText.textContent=text.slice(0,i);
-  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
-  if(i>=text.length)finishTalk(done);
- },36);
+ talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);stopVoice();
  talkText._done=done;
+ const seg=VOICE[text];
+ const dur=seg?Math.max(0.6,seg[1]-seg[0]):text.length*0.036;
+ const startedAt=performance.now();
+ let voiceStarted=false;
+ if(voiceOn&&seg&&VOICE_FILE){
+  ensureVoiceGain();
+  const wantFile=seg[2]||VOICE_FILE;
+  if(voiceAudio.dataset.file!==wantFile){voiceAudio.dataset.file=wantFile;voiceAudio.src=wantFile;}
+  const startPlayback=()=>{
+   try{voiceAudio.currentTime=seg[0];}catch(e){}
+   voiceEnd=seg[1];
+   voiceAudio.play().then(()=>{voiceStarted=true;}).catch(()=>{voiceEnd=0;});
+  };
+  if(voiceAudio.readyState>=2)startPlayback();
+  else voiceAudio.addEventListener('canplay',startPlayback,{once:true});
+ }
+ typeTimer=setInterval(()=>{
+  let progress;
+  if(voiceStarted&&!voiceAudio.paused&&seg){progress=(voiceAudio.currentTime-seg[0])/dur;}
+  else{progress=(performance.now()-startedAt)/(dur*1000);}
+  progress=Math.max(0,Math.min(1,progress));
+  const i=Math.floor(progress*text.length);
+  talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(progress>=1)finishTalk(done);
+ },36);
 }
-function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;stopVoice();
  const cb=done||talkText._done;if(cb)cb();}
 document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
 function goNode(id){

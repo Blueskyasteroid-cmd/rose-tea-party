@@ -74,6 +74,9 @@ section{margin-bottom:48px}
 .choice:hover{transform:translateY(-1px)}
 .choice::before{content:"❦ ";color:var(--accent)}
 @keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.voice-row{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.voice-row input[type=range]{width:140px;accent-color:var(--accent)}
+#voiceVolVal{font-size:14px;color:var(--accent2);min-width:3em;text-align:left}
 .heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
 .heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
@@ -122,13 +125,21 @@ footer a{color:var(--accent)}
    <div class="heart-bar"><div id="heartFill"></div></div>
    <span id="heartPct"></span>
   </div>
-  <p class="hint">選択肢を選んで押すと、キクとの会話が進みます。</p>
+  <div class="voice-row" id="voiceRow">
+   <button class="act ghost" id="voiceBtn" type="button" aria-pressed="true">声：入</button>
+   <input type="range" id="voiceVol" min="0" max="100" value="80" aria-label="声の音量">
+   <span id="voiceVolVal">80%</span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、キクとの会話が進みます。<span id="voiceCredit"></span></p>
  </div>
 </section>
 <footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
 </div>
 <script>
 const TALK = {"b0s0": {"text": "先のことは、霧の向こうの塔のようである。歩けば近づく。焦ることはないのじゃ。", "choices": [["塔で過ごす", "activity"]]}, "b0s1": {"text": "失敗を恐れるな。わしが見てきた人間は、皆転んで、皆立ち上がった。そなたも同じである。", "choices": [["塔で過ごす", "activity"]]}, "b0s2": {"text": "自信とは、菊の花のように、寒さの中でこそ咲くものじゃ。そなたの中にも、蕾があるはずである。", "choices": [["塔で過ごす", "activity"]]}, "b0": {"text": "悩みか。人の悩みは、時代が変わっても同じであるな。聞こうぞ、そなた。", "choices": [["先のことが不安", "b0s0"], ["失敗が怖い", "b0s1"], ["自分に自信がない", "b0s2"]]}, "b1s0": {"text": "よく働いた。働くことは尊いが、休むことも同じく尊いのである。", "choices": [["塔で過ごす", "activity"]]}, "b1s1": {"text": "眠いときは眠るがよい。夢の中で、答えが見つかることもあるのじゃ。", "choices": [["塔で過ごす", "activity"]]}, "b1s2": {"text": "心の疲れは、目に見えぬゆえに厄介であるな。わしと話すことで、少しは軽くなろう。", "choices": [["塔で過ごす", "activity"]]}, "b1": {"text": "疲れておるな。塔の風は涼しい。しばし休むがよい。人間は、休むことを忘れがちであるな。", "choices": [["仕事で疲れた", "b1s0"], ["眠い", "b1s1"], ["心が疲れた", "b1s2"]]}, "b2s0": {"text": "褒められたか。そなたの行いが、人の心に届いたのであるな。誇ってよいぞ。", "choices": [["塔で過ごす", "activity"]]}, "b2s1": {"text": "成し遂げたか。見事である。次の目標も、きっと成し遂げられよう。", "choices": [["塔で過ごす", "activity"]]}, "b2s2": {"text": "小さな幸せに気づく者は、豊かな心の持ち主であるな。わしも、塔から見る朝日が好きじゃ。", "choices": [["塔で過ごす", "activity"]]}, "b2": {"text": "ほう、嬉しいことがあったか。それは良い。喜びは、分かち合うと増えるものであるな。", "choices": [["褒められた", "b2s0"], ["目標を達成した", "b2s1"], ["小さな幸せ", "b2s2"]]}, "b3s0": {"text": "幸せとは、菊の花のように、静かに咲くことかもしれぬ。派手でなくとも、確かにそこにあるものじゃ。", "choices": [["塔で過ごす", "activity"]]}, "b3s1": {"text": "強さとは、折れないことではない。折れても、また芽吹くことであるな。", "choices": [["塔で過ごす", "activity"]]}, "b3s2": {"text": "時間は、塔の影のように移ろう。そなたの時間は、そなたのもの。大切に使うがよい。", "choices": [["塔で過ごす", "activity"]]}, "b3": {"text": "人生か。大きな問いであるな。わしは長く生きておるが、答えは一つではないのじゃ。", "choices": [["幸せとは何か", "b3s0"], ["強さとは何か", "b3s1"], ["時間の使い方", "b3s2"]]}, "b4s0": {"text": "菊の花言葉は「高潔」「真実」である。そなたにも、真実の心があるとわしは見ておる。", "choices": [["塔で過ごす", "activity"]]}, "b4s1": {"text": "姿は仮のものであるな。大切なのは中身じゃ。そなたも、見た目に惑わされぬことである。", "choices": [["塔で過ごす", "activity"]]}, "b4s2": {"text": "高い所からは、人の世がよく見える。そなたのような客人と話すのが、わしの楽しみであるな。", "choices": [["塔で過ごす", "activity"]]}, "b4": {"text": "わしのことか。キクは、秋に咲く花である。皇室の紋にも使われ、長寿の象徴とされておるな。", "choices": [["花言葉は？", "b4s0"], ["なぜ子供の姿なの？", "b4s1"], ["なぜ塔にいるの？", "b4s2"]]}, "b5s0": {"text": "人の世は移ろうが、人の心は変わらぬ。喜び、悲しみ、愛。そなたの心も、昔の人と同じであるな。", "choices": [["塔で過ごす", "activity"]]}, "b5s1": {"text": "この塔は、菊の花と共に在る。幾つもの季節を見送ってきた。そなたが来た今日も、その歴史の一頁であるな。", "choices": [["塔で過ごす", "activity"]]}, "b5": {"text": "昔の話か。わしは長く生きておるゆえ、話は尽きぬぞ。何が聞きたいのじゃ。", "choices": [["人の世の移り変わり", "b5s0"], ["塔の歴史", "b5s1"]]}, "start": {"text": ["ほう、そなたか。わしはキク。この塔の主である。人の世を見下ろして、久しいのう。", "よく来た、そなた。わしはキク。子供の姿をしておるが、中身は古いぞ。話でもしようではないか。", "そなたの足音が聞こえた。わしはキクじゃ。塔は静かでのう、客人は珍しい。腰を下ろすがよい。"], "choices": [["悩みがある", "b0"], ["疲れている", "b1"], ["嬉しいことがあった", "b2"], ["人生について聞きたい", "b3"], ["キクのことを知りたい", "b4"], ["昔の話を聞きたい", "b5"]]}, "a0": {"text": "見えるか、そなた。人の世は小さく、空は広い。悩みも、この景色の前では小さいものであるな。", "choices": [["ありがとう", "closing"]]}, "a1": {"text": "茶は心を静める。ゆっくり味わうがよい。急ぐことはないのじゃ。", "choices": [["ありがとう", "closing"]]}, "a2": {"text": "静寂は、贅沢なものであるな。そなたの心が、澄んでいくのが分かるぞ。", "choices": [["ありがとう", "closing"]]}, "activity": {"text": "さて、塔で何をしようか。景色を眺めるか、茶を飲むか、静かに座るか。そなたの好きにするがよい。", "choices": [["塔から景色を眺める", "a0"], ["お茶をいただく", "a1"], ["静かに座る", "a2"]]}, "closing": {"text": ["もう帰るか、そなた。今日の話、わしも楽しかった。また塔へ来るがよい。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "うむ、待っておるぞ。そなたの道に、菊の花が咲きますように。", "choices": [["最初から話す", "start"]], "end": true}};
+const VOICE = {"先のことは、霧の向こうの塔のようである。歩けば近づく。焦ることはないのじゃ。": [0.0, 5.573], "失敗を恐れるな。わしが見てきた人間は、皆転んで、皆立ち上がった。そなたも同じである。": [5.873, 12.746], "自信とは、菊の花のように、寒さの中でこそ咲くものじゃ。そなたの中にも、蕾があるはずである。": [13.046, 20.093], "悩みか。人の悩みは、時代が変わっても同じであるな。聞こうぞ、そなた。": [20.393, 26.001], "よく働いた。働くことは尊いが、休むことも同じく尊いのである。": [26.301, 31.363], "眠いときは眠るがよい。夢の中で、答えが見つかることもあるのじゃ。": [31.663, 36.214], "心の疲れは、目に見えぬゆえに厄介であるな。わしと話すことで、少しは軽くなろう。": [36.514, 42.632], "疲れておるな。塔の風は涼しい。しばし休むがよい。人間は、休むことを忘れがちであるな。": [42.932, 49.852], "褒められたか。そなたの行いが、人の心に届いたのであるな。誇ってよいぞ。": [50.152, 55.876], "成し遂げたか。見事である。次の目標も、きっと成し遂げられよう。": [56.176, 60.936], "小さな幸せに気づく者は、豊かな心の持ち主であるな。わしも、塔から見る朝日が好きじゃ。": [61.236, 67.911], "ほう、嬉しいことがあったか。それは良い。喜びは、分かち合うと増えるものであるな。": [68.211, 74.016], "幸せとは、菊の花のように、静かに咲くことかもしれぬ。派手でなくとも、確かにそこにあるものじゃ。": [74.316, 81.329], "強さとは、折れないことではない。折れても、また芽吹くことであるな。": [81.629, 86.4], "時間は、塔の影のように移ろう。そなたの時間は、そなたのもの。大切に使うがよい。": [86.7, 92.97], "人生か。大きな問いであるな。わしは長く生きておるが、答えは一つではないのじゃ。": [93.27, 99.005], "菊の花言葉は「高潔」「真実」である。そなたにも、真実の心があるとわしは見ておる。": [99.305, 106.445], "姿は仮のものであるな。大切なのは中身じゃ。そなたも、見た目に惑わされぬことである。": [106.745, 112.98], "高い所からは、人の世がよく見える。そなたのような客人と話すのが、わしの楽しみであるな。": [113.28, 119.84], "わしのことか。キクは、秋に咲く花である。皇室の紋にも使われ、長寿の象徴とされておるな。": [120.14, 127.117], "人の世は移ろうが、人の心は変わらぬ。喜び、悲しみ、愛。そなたの心も、昔の人と同じであるな。": [127.417, 135.916], "この塔は、菊の花と共に在る。幾つもの季節を見送ってきた。そなたが来た今日も、その歴史の一頁であるな。": [136.216, 144.343], "昔の話か。わしは長く生きておるゆえ、話は尽きぬぞ。何が聞きたいのじゃ。": [144.643, 150.448], "ほう、そなたか。わしはキク。この塔の主である。人の世を見下ろして、久しいのう。": [150.748, 157.098], "よく来た、そなた。わしはキク。子供の姿をしておるが、中身は古いぞ。話でもしようではないか。": [157.398, 164.852], "そなたの足音が聞こえた。わしはキクじゃ。塔は静かでのう、客人は珍しい。腰を下ろすがよい。": [165.152, 172.129], "見えるか、そなた。人の世は小さく、空は広い。悩みも、この景色の前では小さいものであるな。": [172.429, 180.069], "茶は心を静める。ゆっくり味わうがよい。急ぐことはないのじゃ。": [180.369, 184.781], "静寂は、贅沢なものであるな。そなたの心が、澄んでいくのが分かるぞ。": [185.081, 190.386], "さて、塔で何をしようか。景色を眺めるか、茶を飲むか、静かに座るか。そなたの好きにするがよい。": [190.686, 198.175], "もう帰るか、そなた。今日の話、わしも楽しかった。また塔へ来るがよい。": [198.475, 204.059], "うむ、待っておるぞ。そなたの道に、菊の花が咲きますように。": [204.359, 209.073]};
+const VOICE_FILE = "voice/kiku.mp3";
+const VOICE_CREDIT = "COEIROINK:麗白つむぎ（アンリアル）CV:夜宵紫苑";
 const BLOOMS = [["#fff3c9", "#f9d976", "#d48806"], ["#ffffff", "#fdf3d9", "#e9c33c"], ["#f6c8d8", "#e56b8f", "#9c1f4a"]];
 (function(){
  const box=document.getElementById('petals');
@@ -173,6 +184,44 @@ tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
 musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
  musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
  if(musicOn)tryPlay();else bgm.pause();});
+/* voice */
+let voiceOn=true,voiceEnd=0,audioCtx=null,voiceGain=null;
+const voiceAudio=new Audio();voiceAudio.preload='auto';
+if(VOICE_FILE){voiceAudio.src=VOICE_FILE;document.getElementById('voiceCredit').innerHTML='<br>声：'+VOICE_CREDIT;}
+else{document.getElementById('voiceRow').style.display='none';}
+const voiceBtn=document.getElementById('voiceBtn');
+const voiceVol=document.getElementById('voiceVol');
+const voiceVolVal=document.getElementById('voiceVolVal');
+try{
+ const sv=localStorage.getItem('room-voice-vol');
+ if(sv!==null){voiceVol.value=sv;voiceVolVal.textContent=sv+'%';}
+ if(localStorage.getItem('room-voice-on')==='0'){voiceOn=false;voiceBtn.textContent='声：切';voiceBtn.setAttribute('aria-pressed','false');}
+}catch(e){}
+function ensureVoiceGain(){
+ if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return;}
+ try{
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const s=audioCtx.createMediaElementSource(voiceAudio);
+  voiceGain=audioCtx.createGain();voiceGain.gain.value=Number(voiceVol.value)/100;
+  s.connect(voiceGain).connect(audioCtx.destination);
+ }catch(e){}
+}
+voiceVol.addEventListener('input',()=>{
+ voiceVolVal.textContent=voiceVol.value+'%';
+ if(voiceGain)voiceGain.gain.value=Number(voiceVol.value)/100;
+ try{localStorage.setItem('room-voice-vol',voiceVol.value);}catch(e){}
+});
+voiceBtn.addEventListener('click',e=>{
+ e.stopPropagation();voiceOn=!voiceOn;
+ voiceBtn.textContent=voiceOn?'声：入':'声：切';
+ voiceBtn.setAttribute('aria-pressed',String(voiceOn));
+ try{localStorage.setItem('room-voice-on',voiceOn?'1':'0');}catch(e){}
+ if(!voiceOn)stopVoice();
+});
+function stopVoice(){voiceEnd=0;try{voiceAudio.pause();}catch(e){}}
+voiceAudio.addEventListener('timeupdate',()=>{
+ if(voiceEnd&&voiceAudio.currentTime>=voiceEnd-0.03)stopVoice();
+});
 const talkText=document.getElementById('talkText');
 const choicesBox=document.getElementById('choices');
 const namePlate=document.getElementById('namePlate');
@@ -182,16 +231,37 @@ function setHeart(v){heart=Math.max(0,Math.min(100,v));
  document.getElementById('heartPct').textContent=heart+'%';}
 function typeTalk(text,done){
  fullText=text;typing=true;choicesBox.innerHTML='';
- let i=0;talkText.innerHTML='<span class="cursor"></span>';
- clearInterval(typeTimer);
- typeTimer=setInterval(()=>{
-  i++;talkText.textContent=text.slice(0,i);
-  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
-  if(i>=text.length)finishTalk(done);
- },36);
+ talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);stopVoice();
  talkText._done=done;
+ const seg=VOICE[text];
+ const dur=seg?Math.max(0.6,seg[1]-seg[0]):text.length*0.036;
+ const startedAt=performance.now();
+ let voiceStarted=false;
+ if(voiceOn&&seg&&VOICE_FILE){
+  ensureVoiceGain();
+  const wantFile=seg[2]||VOICE_FILE;
+  if(voiceAudio.dataset.file!==wantFile){voiceAudio.dataset.file=wantFile;voiceAudio.src=wantFile;}
+  const startPlayback=()=>{
+   try{voiceAudio.currentTime=seg[0];}catch(e){}
+   voiceEnd=seg[1];
+   voiceAudio.play().then(()=>{voiceStarted=true;}).catch(()=>{voiceEnd=0;});
+  };
+  if(voiceAudio.readyState>=2)startPlayback();
+  else voiceAudio.addEventListener('canplay',startPlayback,{once:true});
+ }
+ typeTimer=setInterval(()=>{
+  let progress;
+  if(voiceStarted&&!voiceAudio.paused&&seg){progress=(voiceAudio.currentTime-seg[0])/dur;}
+  else{progress=(performance.now()-startedAt)/(dur*1000);}
+  progress=Math.max(0,Math.min(1,progress));
+  const i=Math.floor(progress*text.length);
+  talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(progress>=1)finishTalk(done);
+ },36);
 }
-function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;stopVoice();
  const cb=done||talkText._done;if(cb)cb();}
 document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
 function goNode(id){

@@ -74,6 +74,9 @@ section{margin-bottom:48px}
 .choice:hover{transform:translateY(-1px)}
 .choice::before{content:"❦ ";color:var(--accent)}
 @keyframes choiceIn{to{opacity:1;transform:translateY(0)}}
+.voice-row{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.voice-row input[type=range]{width:140px;accent-color:var(--accent)}
+#voiceVolVal{font-size:14px;color:var(--accent2);min-width:3em;text-align:left}
 .heart-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .heart-label{color:var(--accent2);letter-spacing:.14em;font-size:14px;white-space:nowrap}
 .heart-bar{flex:1;min-width:140px;height:10px;border-radius:99px;background:rgba(67,48,58,.14);overflow:hidden}
@@ -122,13 +125,21 @@ footer a{color:var(--accent)}
    <div class="heart-bar"><div id="heartFill"></div></div>
    <span id="heartPct"></span>
   </div>
-  <p class="hint">選択肢を選んで押すと、百合との会話が進みます。</p>
+  <div class="voice-row" id="voiceRow">
+   <button class="act ghost" id="voiceBtn" type="button" aria-pressed="true">声：入</button>
+   <input type="range" id="voiceVol" min="0" max="100" value="80" aria-label="声の音量">
+   <span id="voiceVolVal">80%</span>
+  </div>
+  <p class="hint">選択肢を選んで押すと、百合との会話が進みます。<span id="voiceCredit"></span></p>
  </div>
 </section>
 <footer>❦ <a href="index.html">ロザリーのお茶会へ戻る</a> ❦<br>どうぞ、素敵な一日を。</footer>
 </div>
 <script>
 const TALK = {"b0s0": {"text": "温かいご飯ね。炊きたてに、焼き魚と味噌汁。ほら、湯気が立ってるだろう？　よく噛んで食べな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b0s1": {"text": "麺類かい？　じゃあ、特製のパスタにしようか。ニンニクの香りで、元気が出るよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b0s2": {"text": "甘いものね。焼きたてのパンケーキに蜂蜜をたっぷり。疲れてるんだろう？　甘さは正義だな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b0": {"text": "そうだろうと思ったよ。何が食べたいんだい？　遠慮はいらないな。", "choices": [["温かいご飯", "b0s0"], ["麺類がいい", "b0s1"], ["甘いもの", "b0s2"]]}, "b1s0": {"text": "よく働いたな。今日は私が作るから、あなたは食べるだけでいいんだよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b1s1": {"text": "眠いときは、軽いスープにしようか。体が温まれば、よく眠れるもんだな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b1s2": {"text": "心の疲れには、温かいご飯が一番だよ。私の料理は、愛情入りだ。……ふふ、照れるなよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b1": {"text": "疲れてる顔してるな。まあ、座りな。温かいものを食べれば、少しはましになるよ。", "choices": [["仕事で疲れた", "b1s0"], ["眠い", "b1s1"], ["心が疲れた", "b1s2"]]}, "b2s0": {"text": "先のことは、煮込み料理みたいなもんだな。時間をかければ、味が染みてくる。焦ることはないよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b2s1": {"text": "自信ね。あなたは、あなたの味があるんだよ。誰かの味付けに合わせる必要はないな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b2s2": {"text": "人間関係は、塩加減みたいなもんだな。近すぎても、遠すぎてもいけない。あなたの距離を大事にしな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b2": {"text": "悩みかい？　話してごらん。料理をしながら聞くのが、私の得意技なんだよ。", "choices": [["先のことが不安", "b2s0"], ["自信が持てない", "b2s1"], ["人間関係で悩んで", "b2s2"]]}, "b3s0": {"text": "簡単な一品なら、卵焼きだな。火加減と、愛情。それで十分美味しくなるよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b3s1": {"text": "味付けは、少しずつ足すことだな。人生も同じで、一度に入れすぎると戻れないんだよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b3s2": {"text": "盛り付けは、余白が大事だな。詰め込みすぎないこと。あなたの毎日も、余白を大事にしな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b3": {"text": "教えるのはやぶさかじゃないな。何から覚えたいんだい？", "choices": [["簡単な一品", "b3s0"], ["味付けのコツ", "b3s1"], ["盛り付けのコツ", "b3s2"]]}, "b4s0": {"text": "百合の花言葉は「純粋」「威厳」だな。私に似合うだろう？　ふふ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b4s1": {"text": "ご飯は、人を幸せにする一番早い方法だからだよ。あなたの笑顔が見たいんだな。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b4s2": {"text": "得意料理は、煮込みだな。時間をかけて、じっくり。あなたとの関係も、そうありたいもんだよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b4": {"text": "私のことかい？　百合は、凛として咲く花だな。私も、そうありたいもんだよ。", "choices": [["花言葉は？", "b4s0"], ["なぜキッチンなの？", "b4s1"], ["得意料理は？", "b4s2"]]}, "b5s0": {"text": "卵焼きは火加減だな。焦らず、少しずつ巻いていく。人生も同じだよ。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b5s1": {"text": "スープは、野菜を切る音から美味しいんだな。ほら、一緒に切ってごらん。", "choices": [["ご飯を作ってもらう", "activity"]]}, "b5": {"text": "一緒に作るかい？　いい心がけだな。エプロンを着けて、まず手を洗いな。", "choices": [["卵焼きを覚えたい", "b5s0"], ["スープを覚えたい", "b5s1"]]}, "start": {"text": ["あら、来たんだい？　私は百合。お腹、空いてるんだろう？　何か作ってあげるから、座ってな。", "いらっしゃい。キッチンはいい匂いがするだろう？　今日は何が食べたいんだい？", "ふふ、いい顔してるな。ご飯を食べれば、たいていのことはどうにかなるもんだよ。"], "choices": [["お腹が空いた", "b0"], ["少し疲れている", "b1"], ["悩みがある", "b2"], ["料理を教えてほしい", "b3"], ["百合のことを知りたい", "b4"], ["一緒に料理したい", "b5"]]}, "a0": {"text": "オムライスね。ケチャップで何か書いてあげようか。……ふふ、「がんばれ」って書いておいたよ。", "choices": [["ごちそうさま", "closing"]]}, "a1": {"text": "野菜たっぷりのスープだな。体が温まって、心までほぐれるだろう？", "choices": [["ごちそうさま", "closing"]]}, "a2": {"text": "デザートは、プリンにしようか。甘くて、柔らかくて。あなたの疲れも溶けていくよ。", "choices": [["ごちそうさま", "closing"]]}, "activity": {"text": "さて、何を作ろうか。あなたの好きなものを選んでごらん。私が腕を振るうよ。", "choices": [["オムライスを作ってもらう", "a0"], ["スープを作ってもらう", "a1"], ["デザートを作ってもらう", "a2"]]}, "closing": {"text": ["お腹いっぱいになったかい？　またお腹が空いたら、いつでも来な。私はここにいるよ。"], "choices": [["もう少し話す", "start"], ["また来るね", "end"]]}, "end": {"text": "ふふ、待ってるよ。ちゃんと食べて、ちゃんと眠るんだな。それが一番だよ。", "choices": [["最初から話す", "start"]], "end": true}};
+const VOICE = {"温かいご飯ね。炊きたてに、焼き魚と味噌汁。ほら、湯気が立ってるだろう？　よく噛んで食べな。": [0.0, 11.831], "麺類かい？　じゃあ、特製のパスタにしようか。ニンニクの香りで、元気が出るよ。": [12.131, 20.838], "甘いものね。焼きたてのパンケーキに蜂蜜をたっぷり。疲れてるんだろう？　甘さは正義だな。": [21.138, 31.39], "そうだろうと思ったよ。何が食べたいんだい？　遠慮はいらないな。": [31.69, 38.54], "よく働いたな。今日は私が作るから、あなたは食べるだけでいいんだよ。": [38.84, 47.164], "眠いときは、軽いスープにしようか。体が温まれば、よく眠れるもんだな。": [47.464, 56.485], "心の疲れには、温かいご飯が一番だよ。私の料理は、愛情入りだ。……ふふ、照れるなよ。": [56.785, 68.546], "疲れてる顔してるな。まあ、座りな。温かいものを食べれば、少しはましになるよ。": [68.846, 79.144], "先のことは、煮込み料理みたいなもんだな。時間をかければ、味が染みてくる。焦ることはないよ。": [79.444, 90.473], "自信ね。あなたは、あなたの味があるんだよ。誰かの味付けに合わせる必要はないな。": [90.773, 100.235], "人間関係は、塩加減みたいなもんだな。近すぎても、遠すぎてもいけない。あなたの距離を大事にしな。": [100.535, 111.669], "悩みかい？　話してごらん。料理をしながら聞くのが、私の得意技なんだよ。": [111.969, 120.572], "簡単な一品なら、卵焼きだな。火加減と、愛情。それで十分美味しくなるよ。": [120.872, 130.602], "味付けは、少しずつ足すことだな。人生も同じで、一度に入れすぎると戻れないんだよ。": [130.902, 140.248], "盛り付けは、余白が大事だな。詰め込みすぎないこと。あなたの毎日も、余白を大事にしな。": [140.548, 151.264], "教えるのはやぶさかじゃないな。何から覚えたいんだい？": [151.564, 156.707], "百合の花言葉は「純粋」「威厳」だな。私に似合うだろう？　ふふ。": [157.007, 166.132], "ご飯は、人を幸せにする一番早い方法だからだよ。あなたの笑顔が見たいんだな。": [166.432, 175.581], "得意料理は、煮込みだな。時間をかけて、じっくり。あなたとの関係も、そうありたいもんだよ。": [175.881, 186.249], "私のことかい？　百合は、凛として咲く花だな。私も、そうありたいもんだよ。": [186.549, 196.301], "卵焼きは火加減だな。焦らず、少しずつ巻いていく。人生も同じだよ。": [196.601, 205.088], "スープは、野菜を切る音から美味しいんだな。ほら、一緒に切ってごらん。": [205.388, 213.968], "一緒に作るかい？　いい心がけだな。エプロンを着けて、まず手を洗いな。": [214.268, 222.279], "あら、来たんだい？　私は百合。お腹、空いてるんだろう？　何か作ってあげるから、座ってな。": [222.579, 234.305], "いらっしゃい。キッチンはいい匂いがするだろう？　今日は何が食べたいんだい？": [234.605, 241.559], "ふふ、いい顔してるな。ご飯を食べれば、たいていのことはどうにかなるもんだよ。": [241.859, 250.392], "オムライスね。ケチャップで何か書いてあげようか。……ふふ、「がんばれ」って書いておいたよ。": [250.692, 259.737], "野菜たっぷりのスープだな。体が温まって、心までほぐれるだろう？": [260.037, 267.827], "デザートは、プリンにしようか。甘くて、柔らかくて。あなたの疲れも溶けていくよ。": [268.127, 277.902], "さて、何を作ろうか。あなたの好きなものを選んでごらん。私が腕を振るうよ。": [278.202, 286.852], "お腹いっぱいになったかい？　またお腹が空いたら、いつでも来な。私はここにいるよ。": [287.152, 296.521], "ふふ、待ってるよ。ちゃんと食べて、ちゃんと眠るんだな。それが一番だよ。": [296.821, 304.669]};
+const VOICE_FILE = "voice/yuri.mp3";
+const VOICE_CREDIT = "COEIROINK:千呼乃";
 const BLOOMS = [["#ffffff", "#fff3d9", "#f2c94c"], ["#f6c8d8", "#e56b8f", "#9c1f4a"], ["#ffffff", "#ffffff", "#e8d8b8"]];
 (function(){
  const box=document.getElementById('petals');
@@ -173,6 +184,44 @@ tryPlay();document.addEventListener('pointerdown',()=>tryPlay());
 musicBtn.addEventListener('click',e=>{e.stopPropagation();musicOn=!musicOn;
  musicBtn.textContent=musicOn?'♪ 音楽：入':'♪ 音楽：切';
  if(musicOn)tryPlay();else bgm.pause();});
+/* voice */
+let voiceOn=true,voiceEnd=0,audioCtx=null,voiceGain=null;
+const voiceAudio=new Audio();voiceAudio.preload='auto';
+if(VOICE_FILE){voiceAudio.src=VOICE_FILE;document.getElementById('voiceCredit').innerHTML='<br>声：'+VOICE_CREDIT;}
+else{document.getElementById('voiceRow').style.display='none';}
+const voiceBtn=document.getElementById('voiceBtn');
+const voiceVol=document.getElementById('voiceVol');
+const voiceVolVal=document.getElementById('voiceVolVal');
+try{
+ const sv=localStorage.getItem('room-voice-vol');
+ if(sv!==null){voiceVol.value=sv;voiceVolVal.textContent=sv+'%';}
+ if(localStorage.getItem('room-voice-on')==='0'){voiceOn=false;voiceBtn.textContent='声：切';voiceBtn.setAttribute('aria-pressed','false');}
+}catch(e){}
+function ensureVoiceGain(){
+ if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return;}
+ try{
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const s=audioCtx.createMediaElementSource(voiceAudio);
+  voiceGain=audioCtx.createGain();voiceGain.gain.value=Number(voiceVol.value)/100;
+  s.connect(voiceGain).connect(audioCtx.destination);
+ }catch(e){}
+}
+voiceVol.addEventListener('input',()=>{
+ voiceVolVal.textContent=voiceVol.value+'%';
+ if(voiceGain)voiceGain.gain.value=Number(voiceVol.value)/100;
+ try{localStorage.setItem('room-voice-vol',voiceVol.value);}catch(e){}
+});
+voiceBtn.addEventListener('click',e=>{
+ e.stopPropagation();voiceOn=!voiceOn;
+ voiceBtn.textContent=voiceOn?'声：入':'声：切';
+ voiceBtn.setAttribute('aria-pressed',String(voiceOn));
+ try{localStorage.setItem('room-voice-on',voiceOn?'1':'0');}catch(e){}
+ if(!voiceOn)stopVoice();
+});
+function stopVoice(){voiceEnd=0;try{voiceAudio.pause();}catch(e){}}
+voiceAudio.addEventListener('timeupdate',()=>{
+ if(voiceEnd&&voiceAudio.currentTime>=voiceEnd-0.03)stopVoice();
+});
 const talkText=document.getElementById('talkText');
 const choicesBox=document.getElementById('choices');
 const namePlate=document.getElementById('namePlate');
@@ -182,16 +231,37 @@ function setHeart(v){heart=Math.max(0,Math.min(100,v));
  document.getElementById('heartPct').textContent=heart+'%';}
 function typeTalk(text,done){
  fullText=text;typing=true;choicesBox.innerHTML='';
- let i=0;talkText.innerHTML='<span class="cursor"></span>';
- clearInterval(typeTimer);
- typeTimer=setInterval(()=>{
-  i++;talkText.textContent=text.slice(0,i);
-  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
-  if(i>=text.length)finishTalk(done);
- },36);
+ talkText.innerHTML='<span class="cursor"></span>';
+ clearInterval(typeTimer);stopVoice();
  talkText._done=done;
+ const seg=VOICE[text];
+ const dur=seg?Math.max(0.6,seg[1]-seg[0]):text.length*0.036;
+ const startedAt=performance.now();
+ let voiceStarted=false;
+ if(voiceOn&&seg&&VOICE_FILE){
+  ensureVoiceGain();
+  const wantFile=seg[2]||VOICE_FILE;
+  if(voiceAudio.dataset.file!==wantFile){voiceAudio.dataset.file=wantFile;voiceAudio.src=wantFile;}
+  const startPlayback=()=>{
+   try{voiceAudio.currentTime=seg[0];}catch(e){}
+   voiceEnd=seg[1];
+   voiceAudio.play().then(()=>{voiceStarted=true;}).catch(()=>{voiceEnd=0;});
+  };
+  if(voiceAudio.readyState>=2)startPlayback();
+  else voiceAudio.addEventListener('canplay',startPlayback,{once:true});
+ }
+ typeTimer=setInterval(()=>{
+  let progress;
+  if(voiceStarted&&!voiceAudio.paused&&seg){progress=(voiceAudio.currentTime-seg[0])/dur;}
+  else{progress=(performance.now()-startedAt)/(dur*1000);}
+  progress=Math.max(0,Math.min(1,progress));
+  const i=Math.floor(progress*text.length);
+  talkText.textContent=text.slice(0,i);
+  const c=document.createElement('span');c.className='cursor';talkText.appendChild(c);
+  if(progress>=1)finishTalk(done);
+ },36);
 }
-function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;
+function finishTalk(done){clearInterval(typeTimer);typing=false;talkText.textContent=fullText;stopVoice();
  const cb=done||talkText._done;if(cb)cb();}
 document.getElementById('talkWindow').addEventListener('click',()=>{if(typing)finishTalk();});
 function goNode(id){
