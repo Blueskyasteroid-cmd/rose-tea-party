@@ -150,6 +150,10 @@ button.ghost{background:transparent;color:var(--rose-deep);border:1px solid rgba
 .serif-item .heard-mark{color:#fff;background:var(--rose);border-radius:99px;font-size:11px;padding:0 9px;margin-left:6px;letter-spacing:.14em}
 .serif-item .fav{position:absolute;top:8px;right:10px;border:none;background:none;cursor:pointer;font-size:17px;color:#d8a7b8;padding:2px}
 .serif-item .fav.on{color:var(--rose)}
+.room-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 26px}
+.room-nav a{text-decoration:none;font-size:15px;letter-spacing:.08em;padding:11px 20px;border-radius:999px;
+ border:1px solid rgba(185,138,62,.55);box-shadow:0 6px 16px rgba(92,21,48,.12);transition:transform .15s}
+.room-nav a:hover{transform:translateY(-2px)}
 .room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .room-card{display:block;text-decoration:none;color:var(--ink);border-radius:16px;padding:22px 20px;
  border:1px solid rgba(185,138,62,.45);box-shadow:0 10px 26px rgba(92,21,48,.12);transition:transform .15s}
@@ -189,6 +193,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.16em;
  <p class="sub">薔薇の香りと、令嬢の言葉と、今日の一杯を</p>
  <div class="orn">❦</div>
 </header>
+
+<nav class="room-nav" aria-label="それぞれのお部屋へ">
+ <a href="suisen.html" style="background:linear-gradient(160deg,#fffdf2,#f7e39a);color:#6d5510">水仙の図書館</a>
+ <a href="dahlia.html" style="background:linear-gradient(160deg,#fff4ec,#f2b8a0);color:#6e1738">ダリヤの衣装部屋</a>
+ <a href="momo.html" style="background:linear-gradient(160deg,#fff5f0,#ffc9b8);color:#7c3527">桃の茶室</a>
+ <a href="sazanka.html" style="background:linear-gradient(160deg,#fdf2f2,#eeb8c4);color:#5c1530">サザンカの控室</a>
+ <a href="suzuran.html" style="background:linear-gradient(160deg,#f2fbf2,#b8e0c8);color:#1f4a2e">鈴蘭のバルコニー</a>
+ <a href="yuri.html" style="background:linear-gradient(160deg,#fff8ec,#ffd9a0);color:#6e3410">百合のキッチン</a>
+ <a href="annabelle.html" style="background:linear-gradient(160deg,#f0f4ff,#b8ccf2);color:#2e3a7c">アナベルの寝室</a>
+ <a href="kiku.html" style="background:linear-gradient(160deg,#fdf6e8,#eed9a8);color:#5c4410">キクの塔</a>
+</nav>
 
 <section id="serifSec">
  <div class="sec-head"><div class="en">The Lady's Monologue</div><h2>令嬢の独り言</h2></div>
