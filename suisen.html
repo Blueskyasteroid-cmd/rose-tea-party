@@ -197,18 +197,10 @@ try{
  if(sv!==null){voiceVol.value=sv;voiceVolVal.textContent=sv+'%';}
  if(localStorage.getItem('room-voice-on')==='0'){voiceOn=false;voiceBtn.textContent='声：切';voiceBtn.setAttribute('aria-pressed','false');}
 }catch(e){}
-function ensureVoiceGain(){
- if(audioCtx){if(audioCtx.state==='suspended')audioCtx.resume();return;}
- try{
-  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-  const s=audioCtx.createMediaElementSource(voiceAudio);
-  voiceGain=audioCtx.createGain();voiceGain.gain.value=Number(voiceVol.value)/100;
-  s.connect(voiceGain).connect(audioCtx.destination);
- }catch(e){}
-}
+function ensureVoiceGain(){try{voiceAudio.volume=Math.max(0,Math.min(1,Number(voiceVol.value)/100));}catch(e){}}
 voiceVol.addEventListener('input',()=>{
  voiceVolVal.textContent=voiceVol.value+'%';
- if(voiceGain)voiceGain.gain.value=Number(voiceVol.value)/100;
+ try{voiceAudio.volume=Math.max(0,Math.min(1,Number(voiceVol.value)/100));}catch(e){}
  try{localStorage.setItem('room-voice-vol',voiceVol.value);}catch(e){}
 });
 voiceBtn.addEventListener('click',e=>{
