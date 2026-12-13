@@ -306,6 +306,18 @@ voiceBtn.addEventListener('click',e=>{
  if(!voiceOn) stopVoice();
 });
 function stopVoice(){voiceEnd=0;try{voiceAudio.pause();}catch(e){}}
+
+/* iOS等: 最初のタップで音声を解錠し、鳴らなかった最初のセリフを最初から再生 */
+let lastVoiceUnlock=0;
+document.addEventListener('pointerdown',()=>{
+ lastVoiceUnlock=Date.now();
+ ensureVoiceGain();
+ if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+ if(typing&&voiceOn&&VOICE[fullText]&&voiceAudio.paused){
+  const t=fullText,d=talkText._done;
+  setTimeout(()=>{if(typing&&fullText===t)typeTalk(t,d);},60);
+ }
+},{once:true});
 voiceAudio.addEventListener('timeupdate',()=>{
  if(voiceEnd&&voiceAudio.currentTime>=voiceEnd-0.03) stopVoice();
 });
@@ -356,7 +368,7 @@ function finishTalk(done){
  clearInterval(typeTimer);typing=false;talkText.textContent=fullText;stopVoice();
  const cb=done||talkText._done; if(cb) cb();
 }
-document.getElementById('talkWindow').addEventListener('click',()=>{ if(typing) finishTalk(); });
+document.getElementById('talkWindow').addEventListener('click',()=>{ if(Date.now()-lastVoiceUnlock<500)return; if(typing) finishTalk(); });
 function goNode(id){
  const node=TALK[id]; if(!node) return;
  steps++;
